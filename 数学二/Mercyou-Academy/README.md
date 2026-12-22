@@ -100,37 +100,57 @@ Find the limit of (2n² + 1)/(3n² + n) as n → ∞.
 
 ### 11.2　数列极限 · 已订正
 
+n → ∞ 时，(3n² + 1)/(2n² + n) 的极限是多少？
+
+Find the limit of (3n² + 1)/(2n² + n) as n → ∞.
+
 - 作答记录　0 ✗ → 3/2 ✓
 - 正确答案　**3/2**
-- 题干与解析待补。
-- Question and explanation pending verification.
+- 分子分母同除以 n²，得到 (3 + 1/n²)/(2 + 1/n)。当 n → ∞ 时，1/n² 和 1/n 都趋于 0，所以极限是 3/2。
+- Divide the numerator and denominator by n² to get (3 + 1/n²)/(2 + 1/n). Both fractions tend to zero, so the limit is 3/2.
 
 ### 11.3　数列极限 · 已订正
 
+n → ∞ 时，(4n² + 1)/(5n² + n) 的极限是多少？
+
+Find the limit of (4n² + 1)/(5n² + n) as n → ∞.
+
 - 作答记录　∞ ✗ → 4/5 ✓
 - 正确答案　**4/5**
-- 题干与解析待补。
-- Question and explanation pending verification.
+- 分子分母同除以 n²，得到 (4 + 1/n²)/(5 + 1/n)。当 n → ∞ 时，1/n² 和 1/n 都趋于 0，所以极限是 4/5。
+- Divide the numerator and denominator by n² to get (4 + 1/n²)/(5 + 1/n). Both fractions tend to zero, so the limit is 4/5.
 
 ### 11.4　数列极限 · 已订正
 
+n → ∞ 时，(5n² + 1)/(3n² + n) 的极限是多少？
+
+Find the limit of (5n² + 1)/(3n² + n) as n → ∞.
+
 - 作答记录　0 ✗ → 5/3 ✓
 - 正确答案　**5/3**
-- 题干与解析待补。
-- Question and explanation pending verification.
+- 分子分母同除以 n²，得到 (5 + 1/n²)/(3 + 1/n)。当 n → ∞ 时，1/n² 和 1/n 都趋于 0，所以极限是 5/3。
+- Divide the numerator and denominator by n² to get (5 + 1/n²)/(3 + 1/n). Both fractions tend to zero, so the limit is 5/3.
 
 ### 11.5　数列极限 · 已订正
 
+n → ∞ 时，(6n² + 1)/(n² + n) 的极限是多少？
+
+Find the limit of (6n² + 1)/(n² + n) as n → ∞.
+
 - 作答记录　0 ✗ → 6 ✓
 - 正确答案　**6**
-- 题干与解析待补。
-- Question and explanation pending verification.
+- 分子分母同除以 n²，得到 (6 + 1/n²)/(1 + 1/n)。当 n → ∞ 时，1/n² 和 1/n 都趋于 0，所以极限是 6。
+- Divide the numerator and denominator by n² to get (6 + 1/n²)/(1 + 1/n). Both fractions tend to zero, so the limit is 6.
 
 ### 12.1　夹逼准则 · 待订正
 
+求 x → 0 时 2 + 3x sin(1/x) 的极限。
+
+Find the limit of 2 + 3x sin(1/x) as x → 0.
+
 - 作答记录　不会 ✗
-- 正确答案　**待补**
-- 题干与解析待补。
-- Question and explanation pending verification.
+- 正确答案　**2**
+- 因为 |sin(1/x)| ≤ 1，所以 |3x sin(1/x)| ≤ 3|x|。当 x → 0 时，右边趋于 0，振荡项也趋于 0，剩下常数 2。
+- Since |sin(1/x)| ≤ 1, we have |3x sin(1/x)| ≤ 3|x|. As x → 0, this bound tends to zero, so the oscillating term vanishes and the limit is 2.
 
 仅包含网站已同步的学习记录，按作答时的本地日期归档。独立手册中的练习不计入统计。
