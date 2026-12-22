@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const {Script}=require('node:vm')
 process.chdir(require('node:path').join(__dirname,'..'))
 const read=(dir,file)=>JSON.parse(fs.readFileSync(dir+'/题库/'+file+'.json','utf8'))
-const [math,ctrl,en]=['数学二','842-自动控制原理','英语二']
+const [math,ctrl,en]=['302-数学二','842-自动控制原理','204-英语二']
 for (const dir of [math,ctrl,en]) {
   const page=fs.readFileSync(dir+'/离线练习.html','utf8')
   assert(!/\/api\/progress|<script[^>]+src=|serviceWorker\.register/.test(page))

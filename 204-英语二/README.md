@@ -1,12 +1,12 @@
 # 204 · 英语二
 
-[返回总目录](../README.md) · [学习报告](./Mercyou-Academy/README.md) · [错题本](./Mercyou-Academy/README.md#错题与订正)
+[返回总目录](../README.md) · [学习报告](./学习记录/README.md) · [错题本](./学习记录/README.md#错题与订正)
 
 84 关，420 道练习，4 项翻译与写作任务。
 
 ## 开始练习
 
-[下载离线版](https://raw.githubusercontent.com/Mercyou/2028-Graduate-Entrance-Exam/main/%E8%8B%B1%E8%AF%AD%E4%BA%8C/%E7%A6%BB%E7%BA%BF%E7%BB%83%E4%B9%A0.html) · [查看 HTML](./离线练习.html)
+[在线练习](https://mercyou-english204.mercyou.chatgpt.site) · [下载离线版](https://raw.githubusercontent.com/Mercyou/2028-Graduate-Entrance-Exam/main/204-%E8%8B%B1%E8%AF%AD%E4%BA%8C/%E7%A6%BB%E7%BA%BF%E7%BB%83%E4%B9%A0.html) · [查看 HTML](./离线练习.html)
 
 下载后用浏览器打开。离线记录仅保存在本机，换设备前请在「我的」中导出。
 

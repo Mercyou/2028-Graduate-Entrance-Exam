@@ -3,8 +3,8 @@ const fs=require('node:fs'), path=require('node:path')
 const {buildSync}=require('esbuild')
 const assert=require('node:assert/strict')
 const root=path.join(__dirname,'..')
-const nodePaths=(process.env.NODE_PATH||'').split(path.delimiter).filter(Boolean)
-const subjects=['数学二','842-自动控制原理','英语二']
+const nodePaths=[path.join(__dirname,"node_modules"),...(process.env.NODE_PATH||'').split(path.delimiter).filter(Boolean)]
+const subjects=['302-数学二','842-自动控制原理','204-英语二']
 const read=f=>fs.readFileSync(f,'utf8')
 const save=(dir,name,obj)=>{
   fs.mkdirSync(dir,{recursive:true})
@@ -69,4 +69,4 @@ function standalone(dir,sub,k){
   save(dir,'离线练习.html',html)
   bank(k,src,path.join(dir,'题库'))
 }
-subjects.forEach((sub,k)=>standalone(path.join(root,sub),sub,k))
+subjects.forEach((sub,k)=>standalone(path.join(root,sub),sub.replace(/^(204|302)-/,''),k))
