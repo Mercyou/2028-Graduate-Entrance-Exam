@@ -1,0 +1,51 @@
+[
+  {
+    "title": "英译汉 · 修理的价值",
+    "en": "Translate the passage into Chinese.",
+    "cn": "把下文译成通顺的中文，注意人物指代和末段的转折。",
+    "content": "When a small radio stopped working, my first thought was to replace it. The price of a new one was hardly more than the cost of having the old one repaired. Still, I took it to a repair event at our local library. I imagined I would leave the radio on a table and collect it later. Instead, a volunteer asked me to sit beside her and describe what had happened.\n\nFor the next hour, we worked together. She showed me how to test each part and encouraged me to ask questions. In the end, all we needed was a short piece of wire. I went home with a working radio, but that was only part of what I had gained. The next time something broke, I paused before opening a shopping app. For the first time in years, I wondered whether I could fix it myself.",
+    "sample": "一台小收音机坏了，我的第一反应是换台新的。买台新的几乎不比送修旧的贵。尽管如此，我还是带着它去了社区图书馆的维修活动。我本以为把收音机往桌上一放，晚些时候来取就行。没想到，一位志愿者让我坐在她身旁，讲讲出了什么问题。\n\n接下来的一小时，我们一起动手。她教我逐一检测零部件，还鼓励我提问。最后我们只用了一小段电线。我带着修好的收音机回了家，但收获远不止这些。下次再有东西坏掉时，我没有立刻打开购物软件。多年来，我第一次想到，也许我自己就能修好。",
+    "check": [
+      "hardly more than 译出了价差很小",
+      "Instead 体现了预想和实际的反差",
+      "结尾译出了主人公心态的变化"
+    ]
+  },
+  {
+    "title": "应用文 · 邀请信",
+    "en": "Invite an international student to share their experience at a reading club meeting. Give the time, place and topic. Sign as Li Ming.",
+    "cn": "约 100 词，邀请留学生参加读书会并分享阅读体验，署名 Li Ming。",
+    "content": "",
+    "sample": "Dear Alex,\n\nI am writing to invite you to speak at our reading club meeting in Room 204 of the campus library at 3 pm on Saturday, May 8.\n\nSeveral members have just started reading novels in English. We would love to hear how you choose books in a second language and what you do when you come across unfamiliar words. A ten-minute talk followed by a few questions would be ideal. You are welcome to bring a favorite book.\n\nCould you let me know by Wednesday whether you can join us? Thank you for considering the invitation.\n\nBest wishes,\nLi Ming",
+    "check": [
+      "开头点明受邀人要做什么",
+      "时间、地点和分享主题完整",
+      "礼貌询问并使用指定署名"
+    ]
+  },
+  {
+    "title": "应用文 · 道歉信",
+    "en": "You cannot attend a project meeting with Chris on Friday. Apologize, explain why and suggest an alternative. Sign as Li Ming.",
+    "cn": "约 100 词，说明不能参会的原因并提出补救办法。",
+    "content": "",
+    "sample": "Dear Chris,\n\nI am sorry that I will have to miss our project meeting on Friday. My department has moved a required training session to that afternoon, and I cannot change my assigned time.\n\nI know you have set aside an hour for us, so I will send you my draft and the updated figures on Thursday evening. Could we meet in the library at ten on Saturday morning instead? If that is inconvenient, I would be happy to discuss the draft by phone at a time that suits you.\n\nThank you for your understanding.\n\nBest wishes,\nLi Ming",
+    "check": [
+      "明确就失约道歉并解释原因",
+      "给出具体的改约时间或替代方案",
+      "用词礼貌，署名正确"
+    ]
+  },
+  {
+    "title": "图表作文 · 社区图书馆",
+    "en": "Describe the changes in the chart and give your comments in about 150 words.",
+    "cn": "约 150 词，描述图书馆三种使用方式的变化并评论。数据为练习模拟。",
+    "content": "",
+    "chart": true,
+    "sample": "The chart shows how visitors used a community library in 2019 and 2024. In 2019, borrowing books was the main purpose of 60 percent of visits. Five years later, that share had fallen to 40 percent. Over the same period, the proportion of visits for study rose from 30 to 40 percent, while the share for events doubled from 10 to 20 percent.\n\nThese figures suggest that the library is serving a wider range of needs. Students may value a quiet desk near home, while local residents may appreciate a place to meet others. The chart alone cannot tell us whether fewer books were borrowed, since it gives no information about the total number of visits.\n\nThe library could ask visitors when they need quiet space most. It could then schedule popular events at other times or hold them in a separate room.",
+    "check": [
+      "比较两年占比并写准至少两组数字",
+      "区分占比和总量，没有臆断原因",
+      "提出与数据相关的具体建议"
+    ]
+  }
+]

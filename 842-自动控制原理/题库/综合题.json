@@ -1,0 +1,108 @@
+[
+  {
+    "title": "综合一 · 温控回路",
+    "titleEN": "Case A · Temperature loop",
+    "tip": "教学模型 G = 2/(5s+1)，比例控制器 K = 2，单位负反馈。输入为 10 ℃ 的阶跃增量，初始偏差变量均为零。",
+    "tipEN": "The plant is 2/(5s+1), proportional gain 2, unity negative feedback. Apply a 10 °C step change from zero initial deviations.",
+    "rows": [
+      {
+        "id": "18-0",
+        "prompt": "前向通道 KG 的直流增益是多少？",
+        "promptEN": "Find the DC gain of KG.",
+        "answer": "4",
+        "options": [],
+        "why": "K × G(0) = 2 × 2 = 4。",
+        "whyEN": "Multiply both DC gains."
+      },
+      {
+        "id": "18-1",
+        "prompt": "闭环传递函数分母写作 5s+b，分子为 4。求 b。",
+        "promptEN": "Write the closed loop as 4/(5s+b). Find b.",
+        "answer": "5",
+        "options": [],
+        "why": "4/(5s+1) 经过负反馈得到 4/(5s+1+4)。",
+        "whyEN": "Unity feedback adds 4 to the denominator."
+      },
+      {
+        "id": "18-2",
+        "prompt": "闭环时间常数是多少秒？",
+        "promptEN": "Find the closed-loop time constant in seconds.",
+        "answer": "1",
+        "options": [],
+        "why": "4/(5s+5) 化为 0.8/(s+1)，所以 T = 1。",
+        "whyEN": "Normalize the denominator to s+1."
+      },
+      {
+        "id": "18-3",
+        "prompt": "槽温最终增加多少 ℃？",
+        "promptEN": "Find the final temperature rise in °C.",
+        "answer": "8",
+        "options": [],
+        "why": "闭环直流增益为 0.8，乘以阶跃幅值 10。",
+        "whyEN": "The closed-loop DC gain is 0.8, so the rise is 8."
+      },
+      {
+        "id": "18-4",
+        "prompt": "稳态偏差是多少 ℃？",
+        "promptEN": "Find the steady-state error in °C.",
+        "answer": "2",
+        "options": [],
+        "why": "目标增量 10 减去实际增量 8。",
+        "whyEN": "Subtract the actual rise of 8 from the requested rise of 10."
+      }
+    ]
+  },
+  {
+    "title": "综合二 · 伺服定位",
+    "titleEN": "Case B · Position servo",
+    "tip": "单位负反馈，开环传递函数 L = 16/[s(s+4)]。按标准二阶模型分析单位阶跃响应。",
+    "tipEN": "With unity negative feedback and open-loop L = 16/[s(s+4)], analyze the unit step using a standard second-order model.",
+    "rows": [
+      {
+        "id": "19-0",
+        "prompt": "闭环特征多项式写成 s² + 4s + b，求 b。",
+        "promptEN": "Write the characteristic polynomial as s² + 4s + b. Find b.",
+        "answer": "16",
+        "options": [],
+        "why": "由 1+L = 0 得 s(s+4)+16 = 0。",
+        "whyEN": "Clear the denominator in 1+L = 0."
+      },
+      {
+        "id": "19-1",
+        "prompt": "自然频率 ωₙ 是多少 rad/s？",
+        "promptEN": "Find the natural frequency in rad/s.",
+        "answer": "4",
+        "options": [],
+        "why": "由 ωₙ² = 16 得 4。",
+        "whyEN": "Take the positive square root of 16."
+      },
+      {
+        "id": "19-2",
+        "prompt": "阻尼比 ζ 是多少？",
+        "promptEN": "Find the damping ratio.",
+        "answer": "1/2",
+        "options": [],
+        "why": "2ζωₙ = 4，所以 ζ = 4/8。",
+        "whyEN": "Match the linear term, giving 4/8."
+      },
+      {
+        "id": "19-3",
+        "prompt": "两个闭环极点的实部各是多少？",
+        "promptEN": "Find the real part shared by the two closed-loop poles.",
+        "answer": "-2",
+        "options": [],
+        "why": "两根为 −2 ± j√12，实部为 −2。",
+        "whyEN": "Completing the square gives (s+2)²+12, so the real part is −2."
+      },
+      {
+        "id": "19-4",
+        "prompt": "单位阶跃稳态误差是多少？",
+        "promptEN": "Find the unit step steady-state error.",
+        "answer": "0",
+        "options": [],
+        "why": "闭环稳定，直流增益为 16/16 = 1，误差为 1−1。",
+        "whyEN": "The stable closed loop has unity DC gain, so the error vanishes."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1021 @@
+[
+  {
+    "title": "电镀槽温控",
+    "titleEN": "Bath temperature control",
+    "tip": "目标 r 减去测量值 y 得到偏差 e。控制器根据偏差改变加热功率，这就形成闭环。",
+    "tipEN": "Error e = setpoint r − measurement y. Adjusting heat from this error closes the loop.",
+    "rows": [
+      {
+        "id": "0-0",
+        "prompt": "设定 60 ℃，传感器读数 54 ℃。偏差 e 是多少 ℃？",
+        "promptEN": "Setpoint 60 °C, reading 54 °C. Find the error in °C.",
+        "answer": "6",
+        "options": [],
+        "why": "60 − 54 = 6，正值表示温度偏低。",
+        "whyEN": "60 − 54 = 6. A positive error means the bath is too cold."
+      },
+      {
+        "id": "0-1",
+        "prompt": "设定 60 ℃，实测 63 ℃。偏差是多少 ℃？",
+        "promptEN": "Target 60 °C, measured 63 °C. Find e in °C.",
+        "answer": "-3",
+        "options": [],
+        "why": "60 − 63 = −3。要保留负号。",
+        "whyEN": "60 − 63 = −3. Keep the sign."
+      },
+      {
+        "id": "0-2",
+        "prompt": "加热 10 分钟就停，完全不看温度。属于哪种控制？",
+        "promptEN": "Heating stops after ten minutes regardless of temperature. Which control scheme?",
+        "answer": "开环/Open loop",
+        "options": [
+          "开环/Open loop",
+          "闭环/Closed loop"
+        ],
+        "why": "没有用温度修正加热动作。",
+        "whyEN": "The measured output never affects the heating command."
+      },
+      {
+        "id": "0-3",
+        "prompt": "温控系统中，哪个是被控量？",
+        "promptEN": "Which variable is controlled in the bath?",
+        "answer": "槽液温度/Bath temperature",
+        "options": [
+          "槽液温度/Bath temperature",
+          "加热功率/Heater power",
+          "温度探头/Probe"
+        ],
+        "why": "目标是让槽液温度接近设定值。功率是操纵量。",
+        "whyEN": "Temperature is the quantity to regulate. Power is the manipulated input."
+      },
+      {
+        "id": "0-4",
+        "prompt": "哪种方案能自动调节温度？",
+        "promptEN": "Which scheme regulates temperature automatically?",
+        "answer": "根据温差调功率/Adjust power from error",
+        "options": [
+          "根据温差调功率/Adjust power from error",
+          "只显示报警/Show an alarm only",
+          "只记录温度/Log temperature only"
+        ],
+        "why": "执行器必须根据反馈采取动作。仅报警仍需人干预。",
+        "whyEN": "Feedback must change the actuator command. An alarm alone requires intervention."
+      }
+    ]
+  },
+  {
+    "title": "负反馈与扰动",
+    "titleEN": "Negative feedback",
+    "tip": "先分清实际输出和测量值。控制器只能根据收到的信号计算偏差。",
+    "tipEN": "Separate actual output from measurement. The controller sees the sensor signal.",
+    "rows": [
+      {
+        "id": "1-0",
+        "prompt": "哪一项是外部扰动？",
+        "promptEN": "Which is an external disturbance?",
+        "answer": "突然补入冷水/Cold water enters",
+        "options": [
+          "突然补入冷水/Cold water enters",
+          "修改设定值/Setpoint change",
+          "读取传感器/Sensor reading"
+        ],
+        "why": "补水改变热平衡，却不属于控制指令。",
+        "whyEN": "Cold water changes the heat balance independently of the command."
+      },
+      {
+        "id": "1-1",
+        "prompt": "实际 58 ℃，探头固定偏高 2 ℃，显示多少 ℃？",
+        "promptEN": "Actual temperature is 58 °C with a +2 °C sensor bias. Find the reading.",
+        "answer": "60",
+        "options": [],
+        "why": "读数 = 58 + 2 = 60。",
+        "whyEN": "Reading = 58 + 2 = 60."
+      },
+      {
+        "id": "1-2",
+        "prompt": "目标 60 ℃，实际 58 ℃，传感器显示 60 ℃。控制器看到的偏差是多少？",
+        "promptEN": "Target 60 °C, actual 58 °C, reading 60 °C. What error does the controller see?",
+        "answer": "0",
+        "options": [],
+        "why": "比较器用读数计算，60 − 60 = 0。",
+        "whyEN": "The comparator uses the reading, so 60 − 60 = 0."
+      },
+      {
+        "id": "1-3",
+        "prompt": "比例环节 u = 4e，若 e = 3，输出是多少？",
+        "promptEN": "For u = 4e and e = 3, find the output.",
+        "answer": "12",
+        "options": [],
+        "why": "比例增益乘偏差，4 × 3 = 12。",
+        "whyEN": "Multiply error by gain, 4 × 3 = 12."
+      },
+      {
+        "id": "1-4",
+        "prompt": "在正常加热模型中，温度升高时负反馈应怎样改变加热功率？",
+        "promptEN": "In a normal heater model, how should negative feedback react to rising temperature at a fixed target?",
+        "answer": "减小/Decrease",
+        "options": [
+          "减小/Decrease",
+          "增大/Increase"
+        ],
+        "why": "测量值上升，偏差减小，比例加热指令随之减小。",
+        "whyEN": "Rising feedback reduces the error and hence the proportional heating command."
+      }
+    ]
+  },
+  {
+    "title": "变化率与建模",
+    "titleEN": "Rates and models",
+    "tip": "平均变化率 = 输出变化量 ÷ 时间。简化热模型 C·dT/dt = 输入功率 − 散热功率。",
+    "tipEN": "Average rate is change over time. In a thermal model, C·dT/dt = input power − heat loss.",
+    "rows": [
+      {
+        "id": "2-0",
+        "prompt": "5 分钟从 50 ℃ 升至 60 ℃，平均每分钟升温几度？",
+        "promptEN": "From 50 to 60 °C in 5 min. Find the average rate in °C/min.",
+        "answer": "2",
+        "options": [],
+        "why": "(60 − 50) ÷ 5 = 2。",
+        "whyEN": "Divide the 10-degree rise by 5 minutes."
+      },
+      {
+        "id": "2-1",
+        "prompt": "4 秒内从 12 降至 6，平均变化率是多少？",
+        "promptEN": "A signal falls from 12 to 6 in 4 s. Find its average rate.",
+        "answer": "-1.5",
+        "options": [],
+        "why": "(6 − 12)/4 = −1.5。",
+        "whyEN": "Final minus initial, divided by time, gives −1.5."
+      },
+      {
+        "id": "2-2",
+        "prompt": "若 T(t) = 3t + 20，瞬时升温速率是多少？",
+        "promptEN": "For T(t) = 3t + 20, find the instantaneous rate.",
+        "answer": "3",
+        "options": [],
+        "why": "直线的斜率恒为 3。",
+        "whyEN": "The slope of this line is always 3."
+      },
+      {
+        "id": "2-3",
+        "prompt": "若 5·dT/dt = 12 − 2，求 dT/dt。",
+        "promptEN": "Solve 5·dT/dt = 12 − 2 for dT/dt.",
+        "answer": "2",
+        "options": [],
+        "why": "净输入为 10，再除以 5。",
+        "whyEN": "Divide the net input of 10 by 5."
+      },
+      {
+        "id": "2-4",
+        "prompt": "系统达到恒温，输入功率为 8 kW，散热功率为多少 kW？",
+        "promptEN": "At constant temperature with 8 kW input, find heat loss in kW.",
+        "answer": "8",
+        "options": [],
+        "why": "变化率为零，所以输入等于散热。",
+        "whyEN": "At equilibrium net power is zero, so loss equals input."
+      }
+    ]
+  },
+  {
+    "title": "复数与极点",
+    "titleEN": "Complex numbers",
+    "tip": "j² = −1。复数 a + bj 的模是 √(a² + b²)，实部 a 决定指数包络的增长或衰减。",
+    "tipEN": "j² = −1. The magnitude of a + bj is √(a² + b²). The real part sets growth or decay.",
+    "rows": [
+      {
+        "id": "3-0",
+        "prompt": "−2 + 3j 的实部是多少？",
+        "promptEN": "Find the real part of −2 + 3j.",
+        "answer": "-2",
+        "options": [],
+        "why": "不含 j 的部分是 −2。",
+        "whyEN": "The term without j is −2."
+      },
+      {
+        "id": "3-1",
+        "prompt": "4 − 5j 的虚部是多少？",
+        "promptEN": "Find the imaginary part of 4 − 5j.",
+        "answer": "-5",
+        "options": [],
+        "why": "取 j 的系数，包含符号。",
+        "whyEN": "Use the signed coefficient of j."
+      },
+      {
+        "id": "3-2",
+        "prompt": "求 3 + 4j 的模。",
+        "promptEN": "Find the magnitude of 3 + 4j.",
+        "answer": "5",
+        "options": [],
+        "why": "√(9 + 16) = 5。",
+        "whyEN": "The magnitude is √25 = 5."
+      },
+      {
+        "id": "3-3",
+        "prompt": "(2 + j)(2 − j) 等于多少？",
+        "promptEN": "Evaluate (2 + j)(2 − j).",
+        "answer": "5",
+        "options": [],
+        "why": "平方差得到 4 − j² = 5。",
+        "whyEN": "Difference of squares gives 4 − (−1) = 5."
+      },
+      {
+        "id": "3-4",
+        "prompt": "极点 −1 ± 2j 对应的振荡包络如何变化？",
+        "promptEN": "How does the envelope for poles −1 ± 2j evolve?",
+        "answer": "衰减/Decays",
+        "options": [
+          "衰减/Decays",
+          "增大/Grows",
+          "不变/Constant"
+        ],
+        "why": "实部为 −1，包络与 exp(−t) 成正比。",
+        "whyEN": "The real part is −1, so the envelope decays as exp(−t)."
+      }
+    ]
+  },
+  {
+    "title": "拉普拉斯变换",
+    "titleEN": "Laplace transform",
+    "tip": "单位阶跃变为 1/s，exp(−at) 变为 1/(s+a)。初值为零时，求导对应乘 s。",
+    "tipEN": "A unit step maps to 1/s and exp(−at) to 1/(s+a). With zero initial values, differentiation multiplies by s.",
+    "rows": [
+      {
+        "id": "4-0",
+        "prompt": "单位阶跃的变换是什么？",
+        "promptEN": "What is the transform of a unit step?",
+        "answer": "1/s",
+        "options": [
+          "1/s",
+          "s",
+          "1"
+        ],
+        "why": "常数 1 从 t = 0 起持续作用，变换为 1/s。",
+        "whyEN": "Integrating exp(−st) from zero to infinity gives 1/s for Re(s) > 0."
+      },
+      {
+        "id": "4-1",
+        "prompt": "幅值为 5 的阶跃变换为 A/s。A 是多少？",
+        "promptEN": "A step of height 5 transforms to A/s. Find A.",
+        "answer": "5",
+        "options": [],
+        "why": "线性变换保留常数倍。",
+        "whyEN": "Linearity preserves the multiplier 5."
+      },
+      {
+        "id": "4-2",
+        "prompt": "exp(−3t) 的变换为 1/(s+a)，求 a。",
+        "promptEN": "The transform of exp(−3t) is 1/(s+a). Find a.",
+        "answer": "3",
+        "options": [],
+        "why": "指数中的 −3 对应分母中的 +3。",
+        "whyEN": "The decay rate 3 gives s+3."
+      },
+      {
+        "id": "4-3",
+        "prompt": "若 y(0) = 0，y′ 的变换是什么？",
+        "promptEN": "With y(0) = 0, what is the transform of y′?",
+        "answer": "sY(s)",
+        "options": [
+          "sY(s)",
+          "Y(s)/s",
+          "Y(s)"
+        ],
+        "why": "一般式 sY(s) − y(0) 中初值项为零。",
+        "whyEN": "The initial term vanishes in sY(s) − y(0)."
+      },
+      {
+        "id": "4-4",
+        "prompt": "若 y(0) = 4，y′ 的变换为 sY(s) + b，求 b。",
+        "promptEN": "If y(0) = 4 and the transform of y′ is sY(s) + b, find b.",
+        "answer": "-4",
+        "options": [],
+        "why": "代入 sY(s) − y(0)，所以 b = −4。",
+        "whyEN": "Substitution gives sY(s) − 4."
+      }
+    ]
+  },
+  {
+    "title": "传递函数",
+    "titleEN": "Transfer functions",
+    "tip": "零初值下，传递函数 G(s) = Y(s)/U(s)。分母的根是极点，分子的根是零点，先约去公因子。",
+    "tipEN": "With zero initial conditions, G(s) = Y(s)/U(s). After cancellation, denominator roots are poles and numerator roots are zeros.",
+    "rows": [
+      {
+        "id": "5-0",
+        "prompt": "2y′ + y = 3u 的传递函数是什么？",
+        "promptEN": "Find the transfer function for 2y′ + y = 3u.",
+        "answer": "3/(2s+1)",
+        "options": [
+          "3/(2s+1)",
+          "(2s+1)/3",
+          "3/(s+2)"
+        ],
+        "why": "整理得 (2s+1)Y = 3U，再除以 U 和 2s+1。",
+        "whyEN": "Rearrange (2s+1)Y = 3U to isolate Y/U."
+      },
+      {
+        "id": "5-1",
+        "prompt": "G(s) = 5/(s+4) 的极点是多少？",
+        "promptEN": "Find the pole of 5/(s+4).",
+        "answer": "-4",
+        "options": [],
+        "why": "令 s+4 = 0。",
+        "whyEN": "Solve s+4 = 0."
+      },
+      {
+        "id": "5-2",
+        "prompt": "G(s) = (s+2)/(s+5) 的零点是多少？",
+        "promptEN": "Find the zero of (s+2)/(s+5).",
+        "answer": "-2",
+        "options": [],
+        "why": "令分子 s+2 = 0。",
+        "whyEN": "Set the numerator to zero."
+      },
+      {
+        "id": "5-3",
+        "prompt": "G(s) = 6/(2s+3)，求直流增益 G(0)。",
+        "promptEN": "Find the DC gain of 6/(2s+3).",
+        "answer": "2",
+        "options": [],
+        "why": "代入 s = 0 得 6/3。",
+        "whyEN": "At s = 0 the ratio is 6/3."
+      },
+      {
+        "id": "5-4",
+        "prompt": "G(s) = 4/(s²+3s+2)，系统是几阶？",
+        "promptEN": "What is the order of 4/(s²+3s+2)?",
+        "answer": "2",
+        "options": [],
+        "why": "分母最高次数为 2，无约消。",
+        "whyEN": "The denominator has degree two with no cancellations."
+      }
+    ]
+  },
+  {
+    "title": "方框图化简",
+    "titleEN": "Block diagrams",
+    "tip": "串联相乘，并联按符号相加。负反馈闭环传递函数为 G/(1+GH)。",
+    "tipEN": "Multiply cascaded blocks, add parallel branches with their signs, and use G/(1+GH) for negative feedback.",
+    "rows": [
+      {
+        "id": "6-0",
+        "prompt": "增益 2 和 5 串联，总增益是多少？",
+        "promptEN": "Gains 2 and 5 are in series. Find the total gain.",
+        "answer": "10",
+        "options": [],
+        "why": "信号依次放大，2 × 5 = 10。",
+        "whyEN": "The multipliers act successively, giving 10."
+      },
+      {
+        "id": "6-1",
+        "prompt": "增益 3 和 4 并联相加，总增益是多少？",
+        "promptEN": "Gains 3 and 4 are added in parallel. Find the gain.",
+        "answer": "7",
+        "options": [],
+        "why": "同一输入的两路输出相加，3 + 4 = 7。",
+        "whyEN": "Add the two outputs for the same input."
+      },
+      {
+        "id": "6-2",
+        "prompt": "并联相减，正支路 8，负支路 3，等效增益是多少？",
+        "promptEN": "The positive branch has gain 8 and the negative branch 3. Find the net gain.",
+        "answer": "5",
+        "options": [],
+        "why": "按加减号得到 8 − 3 = 5。",
+        "whyEN": "Apply the signs to get 8 − 3 = 5."
+      },
+      {
+        "id": "6-3",
+        "prompt": "单位负反馈，G = 4，闭环增益是多少？",
+        "promptEN": "With unity negative feedback and G = 4, find the closed-loop gain.",
+        "answer": "4/5",
+        "options": [],
+        "why": "H = 1，代入 4/(1+4)。",
+        "whyEN": "Set H = 1 to get 4/(1+4)."
+      },
+      {
+        "id": "6-4",
+        "prompt": "负反馈，G = 6，H = 1/2，闭环增益是多少？",
+        "promptEN": "For negative feedback with G = 6 and H = 1/2, find the closed-loop gain.",
+        "answer": "1.5",
+        "options": [],
+        "why": "6/(1+6×0.5) = 6/4。",
+        "whyEN": "The loop gain is 3 so the result is 6/4."
+      }
+    ]
+  },
+  {
+    "title": "闭环传递函数",
+    "titleEN": "Closed-loop models",
+    "tip": "单位负反馈下，若 G = K/(s+a)，则 T = K/(s+a+K)。",
+    "tipEN": "With unity negative feedback, G = K/(s+a) gives T = K/(s+a+K).",
+    "rows": [
+      {
+        "id": "7-0",
+        "prompt": "G = 3/(s+2)，单位负反馈后分母为 s+b，求 b。",
+        "promptEN": "For G = 3/(s+2) with unity negative feedback, find b in s+b.",
+        "answer": "5",
+        "options": [],
+        "why": "分母加分子，s+2+3 = s+5。",
+        "whyEN": "Add 3 to the denominator s+2."
+      },
+      {
+        "id": "7-1",
+        "prompt": "G = 3/(s+2)，单位负反馈后的极点是多少？",
+        "promptEN": "Find the closed-loop pole for G = 3/(s+2) with unity negative feedback.",
+        "answer": "-5",
+        "options": [],
+        "why": "特征方程 s+5 = 0。",
+        "whyEN": "Solve the characteristic equation s+5 = 0."
+      },
+      {
+        "id": "7-2",
+        "prompt": "G = 3/(s+2)，单位负反馈后的直流增益是多少？",
+        "promptEN": "Find the unity negative feedback DC gain for G = 3/(s+2).",
+        "answer": "3/5",
+        "options": [],
+        "why": "闭环 3/(s+5) 在 s = 0 时为 3/5。",
+        "whyEN": "Evaluate 3/(s+5) at zero."
+      },
+      {
+        "id": "7-3",
+        "prompt": "G = K/(s+2)，单位负反馈后极点为 −8，求 K。",
+        "promptEN": "G = K/(s+2) has a unity negative feedback pole at −8. Find K.",
+        "answer": "6",
+        "options": [],
+        "why": "2 + K = 8，所以 K = 6。",
+        "whyEN": "The pole is −(2+K), giving K = 6."
+      },
+      {
+        "id": "7-4",
+        "prompt": "若改为正反馈，闭环公式是哪一个？",
+        "promptEN": "Which expression describes positive feedback?",
+        "answer": "G ÷ (1−GH)",
+        "options": [
+          "G ÷ (1−GH)",
+          "G ÷ (1+GH)",
+          "GH"
+        ],
+        "why": "从 Y = G(R+HY) 移项得 (1−GH)Y = GR。",
+        "whyEN": "Rearrange Y = G(R+HY) to get (1−GH)Y = GR."
+      }
+    ]
+  },
+  {
+    "title": "一阶阶跃响应",
+    "titleEN": "First-order response",
+    "tip": "G = K/(Ts+1) 的单位阶跃响应为 K[1−exp(−t/T)]，T > 0。一个时间常数后达到终值的约 63.2%。",
+    "tipEN": "For T > 0, the unit step response is K[1−exp(−t/T)]. At time T it reaches about 63.2% of the final value.",
+    "rows": [
+      {
+        "id": "8-0",
+        "prompt": "G = 2/(5s+1)，时间常数是多少秒？",
+        "promptEN": "Find the time constant in seconds for 2/(5s+1).",
+        "answer": "5",
+        "options": [],
+        "why": "分母常数为 1，s 的系数即 T。",
+        "whyEN": "The normalized coefficient of s is 5."
+      },
+      {
+        "id": "8-1",
+        "prompt": "G = 6/(4s+2)，时间常数是多少秒？",
+        "promptEN": "Find the time constant in seconds for 6/(4s+2).",
+        "answer": "2",
+        "options": [],
+        "why": "分子分母同除以 2，得到 3/(2s+1)。",
+        "whyEN": "Normalize to 3/(2s+1)."
+      },
+      {
+        "id": "8-2",
+        "prompt": "G = 3/(2s+1)，单位阶跃的终值是多少？",
+        "promptEN": "Find the final value for a unit step into 3/(2s+1).",
+        "answer": "3",
+        "options": [],
+        "why": "稳定系统的单位阶跃终值等于直流增益 3。",
+        "whyEN": "For this stable system the final value equals its DC gain."
+      },
+      {
+        "id": "8-3",
+        "prompt": "单位增益一阶惯性环节在 t = T 时，达到终值的百分之几？保留一位小数。",
+        "promptEN": "For a first-order lag at t = T, find the percentage of the final value to one decimal place.",
+        "answer": "63.2",
+        "options": [],
+        "why": "100 × (1 − 1/e) ≈ 63.2。",
+        "whyEN": "Evaluate 100 × (1 − exp(−1))."
+      },
+      {
+        "id": "8-4",
+        "prompt": "T = 4 秒，按 2% 误差带近似公式 4T，调节时间约多少秒？",
+        "promptEN": "For T = 4 s, estimate the 2% settling time using 4T.",
+        "answer": "16",
+        "options": [],
+        "why": "4 × 4 = 16 秒。",
+        "whyEN": "Multiply the time constant by four."
+      }
+    ]
+  },
+  {
+    "title": "二阶系统与阻尼",
+    "titleEN": "Second-order damping",
+    "tip": "标准分母 s² + 2ζωₙs + ωₙ² 中，ωₙ 是自然频率，ζ 是阻尼比。",
+    "tipEN": "In s² + 2ζωₙs + ωₙ², ωₙ is natural frequency and ζ is the damping ratio.",
+    "rows": [
+      {
+        "id": "9-0",
+        "prompt": "分母 s² + 4s + 16，求 ωₙ。",
+        "promptEN": "For s² + 4s + 16, find ωₙ.",
+        "answer": "4",
+        "options": [],
+        "why": "ωₙ² = 16，取正根。",
+        "whyEN": "Take the positive square root of 16."
+      },
+      {
+        "id": "9-1",
+        "prompt": "分母 s² + 4s + 16，求 ζ。",
+        "promptEN": "For s² + 4s + 16, find ζ.",
+        "answer": "1/2",
+        "options": [],
+        "why": "2ζ × 4 = 4，得到 ζ = 0.5。",
+        "whyEN": "Solve 8ζ = 4."
+      },
+      {
+        "id": "9-2",
+        "prompt": "ζ = 0.3 时属于哪种阻尼？",
+        "promptEN": "Classify ζ = 0.3.",
+        "answer": "欠阻尼/Underdamped",
+        "options": [
+          "欠阻尼/Underdamped",
+          "临界阻尼/Critical",
+          "过阻尼/Overdamped"
+        ],
+        "why": "0 < ζ < 1，响应包含衰减振荡项。",
+        "whyEN": "A ratio between zero and one gives decaying oscillations."
+      },
+      {
+        "id": "9-3",
+        "prompt": "临界阻尼对应的 ζ 是多少？",
+        "promptEN": "What is ζ at critical damping?",
+        "answer": "1",
+        "options": [],
+        "why": "ζ = 1 时两个实极点重合。",
+        "whyEN": "At ζ = 1 the two real poles coincide."
+      },
+      {
+        "id": "9-4",
+        "prompt": "ζ = 0.6，ωₙ = 5，求阻尼振荡频率 ωd。",
+        "promptEN": "For ζ = 0.6 and ωₙ = 5, find the damped frequency.",
+        "answer": "4",
+        "options": [],
+        "why": "ωd = 5√(1−0.6²) = 4。",
+        "whyEN": "Multiply 5 by √(1−0.36) = 0.8."
+      }
+    ]
+  },
+  {
+    "title": "动态性能指标",
+    "titleEN": "Transient performance",
+    "tip": "超调量看峰值超过终值的比例。调节时间看响应何时进入误差带并始终留在里面。",
+    "tipEN": "Overshoot compares the peak with the final value. Settling time requires the response to stay inside the tolerance band.",
+    "rows": [
+      {
+        "id": "10-0",
+        "prompt": "从零起步，终值 50，峰值 60，超调百分数是多少？",
+        "promptEN": "Starting at zero, the peak is 60 and final value 50. Find percent overshoot.",
+        "answer": "20",
+        "options": [],
+        "why": "(60−50)/50 × 100 = 20。",
+        "whyEN": "Divide the excess of 10 by 50 and multiply by 100."
+      },
+      {
+        "id": "10-1",
+        "prompt": "终值 100，2% 误差带的下界是多少？",
+        "promptEN": "For a final value of 100, find the lower 2% limit.",
+        "answer": "98",
+        "options": [],
+        "why": "100 × 0.98 = 98。",
+        "whyEN": "Subtract 2% of 100."
+      },
+      {
+        "id": "10-2",
+        "prompt": "响应在 2 秒进入误差带，3 秒又离开，5 秒起始终留在带内。调节时间是多少秒？",
+        "promptEN": "The response enters the band at 2 s, exits at 3 s and stays inside from 5 s. Find settling time in seconds.",
+        "answer": "5",
+        "options": [],
+        "why": "须从此以后不再越界。",
+        "whyEN": "Only the last entry is permanent."
+      },
+      {
+        "id": "10-3",
+        "prompt": "ωd = π rad/s，按 tp = π/ωd，首次峰值时间是多少秒？",
+        "promptEN": "For ωd = π rad/s, find peak time in seconds using tp = π/ωd.",
+        "answer": "1",
+        "options": [],
+        "why": "π/π = 1。",
+        "whyEN": "The factors of π cancel."
+      },
+      {
+        "id": "10-4",
+        "prompt": "ζ = 0.5，ωₙ = 4，按 4/(ζωₙ) 估算 2% 调节时间，单位秒。",
+        "promptEN": "Estimate 2% settling time in seconds with 4/(ζωₙ) for ζ = 0.5 and ωₙ = 4.",
+        "answer": "2",
+        "options": [],
+        "why": "4/(0.5 × 4) = 2。这是近似值。",
+        "whyEN": "The estimate is 4/2 = 2, not an exact crossing time."
+      }
+    ]
+  },
+  {
+    "title": "稳定性与劳斯判据",
+    "titleEN": "Stability and Routh test",
+    "tip": "连续系统渐近稳定要求全部特征根实部为负。劳斯表第一列符号变化次数等于右半平面根数，特殊情形需先处理。",
+    "tipEN": "Asymptotic stability requires all roots in the open left half-plane. After handling special cases, Routh first-column sign changes count right-half-plane roots.",
+    "rows": [
+      {
+        "id": "11-0",
+        "prompt": "特征根为 −2 和 −5，是否渐近稳定？",
+        "promptEN": "Are roots −2 and −5 asymptotically stable?",
+        "answer": "稳定/Stable",
+        "options": [
+          "稳定/Stable",
+          "不稳定/Unstable"
+        ],
+        "why": "两个实部均为负。",
+        "whyEN": "Both roots lie strictly to the left."
+      },
+      {
+        "id": "11-1",
+        "prompt": "特征根为 1 和 −4，有几个右半平面根？",
+        "promptEN": "For roots 1 and −4, how many lie in the right half-plane?",
+        "answer": "1",
+        "options": [],
+        "why": "只有 1 的实部为正。",
+        "whyEN": "Only the root at 1 has a positive real part."
+      },
+      {
+        "id": "11-2",
+        "prompt": "特征根为 ±j，系统是否渐近稳定？",
+        "promptEN": "With roots ±j, is the system asymptotically stable?",
+        "answer": "否/No",
+        "options": [
+          "否/No",
+          "是/Yes"
+        ],
+        "why": "虚轴上的简单根对应持续振荡，不会衰减至零。",
+        "whyEN": "Simple imaginary poles produce persistent oscillation."
+      },
+      {
+        "id": "11-3",
+        "prompt": "劳斯表第一列为 1，3，−2，4。有几个右半平面根？",
+        "promptEN": "Routh first column is 1, 3, −2, 4. Count right-half-plane roots.",
+        "answer": "2",
+        "options": [],
+        "why": "正变负一次，负变正一次。",
+        "whyEN": "There are two sign changes."
+      },
+      {
+        "id": "11-4",
+        "prompt": "s³ + 2s² + 3s + K 稳定时 0 < K < b，求 b。",
+        "promptEN": "For s³ + 2s² + 3s + K, stability requires 0 < K < b. Find b.",
+        "answer": "6",
+        "options": [],
+        "why": "第一列为 1，2，(6−K)/2，K，必须同为正。",
+        "whyEN": "All entries 1, 2, (6−K)/2 and K must be positive."
+      }
+    ]
+  },
+  {
+    "title": "稳态误差",
+    "titleEN": "Steady-state error",
+    "tip": "稳定的单位负反馈系统中，阶跃误差为 A/(1+Kp)，单位斜坡误差为 1/Kv。Kp = lim G，Kv = lim sG，均取 s→0。",
+    "tipEN": "For stable unity negative feedback, step error is A/(1+Kp) and unit ramp error is 1/Kv. Evaluate G and sG at the limit s→0.",
+    "rows": [
+      {
+        "id": "12-0",
+        "prompt": "G = 6/(s+2)，位置误差系数 Kp 是多少？",
+        "promptEN": "For G = 6/(s+2), find the position constant Kp.",
+        "answer": "3",
+        "options": [],
+        "why": "代入 s = 0 得 6/2。",
+        "whyEN": "Evaluate 6/2 at zero."
+      },
+      {
+        "id": "12-1",
+        "prompt": "Kp = 3，单位阶跃稳态误差是多少？",
+        "promptEN": "For Kp = 3, find unit step steady-state error.",
+        "answer": "1/4",
+        "options": [],
+        "why": "1/(1+3) = 1/4。",
+        "whyEN": "The error is one quarter of the input."
+      },
+      {
+        "id": "12-2",
+        "prompt": "Kp = 4，阶跃幅值为 10，稳态误差是多少？",
+        "promptEN": "For Kp = 4 and step height 10, find steady-state error.",
+        "answer": "2",
+        "options": [],
+        "why": "10/(1+4) = 2。",
+        "whyEN": "Scale the unit step error by ten."
+      },
+      {
+        "id": "12-3",
+        "prompt": "G = 8/[s(s+2)]，速度误差系数 Kv 是多少？",
+        "promptEN": "Find Kv for G = 8/[s(s+2)].",
+        "answer": "4",
+        "options": [],
+        "why": "sG = 8/(s+2)，取 s→0。",
+        "whyEN": "Cancel s and evaluate 8/(s+2) at zero."
+      },
+      {
+        "id": "12-4",
+        "prompt": "Kv = 4，单位斜坡稳态误差是多少？",
+        "promptEN": "For Kv = 4, find the unit ramp error.",
+        "answer": "1/4",
+        "options": [],
+        "why": "单位斜坡误差为 1/Kv。",
+        "whyEN": "Take the reciprocal of Kv."
+      }
+    ]
+  },
+  {
+    "title": "根轨迹基础",
+    "titleEN": "Root locus",
+    "tip": "正增益根轨迹从开环极点出发，走向开环零点或无穷远。实轴上测试点右侧的实零点与实极点总数为奇数时，该点在轨迹上。",
+    "tipEN": "For positive gain, branches start at open-loop poles and end at zeros or infinity. On the real axis, count real poles and zeros to the right with multiplicity. An odd count qualifies.",
+    "rows": [
+      {
+        "id": "13-0",
+        "prompt": "开环有 4 个极点、1 个零点，根轨迹有几条分支？",
+        "promptEN": "There are four open-loop poles and one zero. Count the branches.",
+        "answer": "4",
+        "options": [],
+        "why": "分支数等于开环极点数。",
+        "whyEN": "One branch starts at each pole."
+      },
+      {
+        "id": "13-1",
+        "prompt": "4 个极点、1 个零点，有几条分支通向无穷远？",
+        "promptEN": "With four poles and one zero, how many branches end at infinity?",
+        "answer": "3",
+        "options": [],
+        "why": "极点数减零点数为 4 − 1。",
+        "whyEN": "Subtract finite zeros from poles."
+      },
+      {
+        "id": "13-2",
+        "prompt": "开环极点为 0、−4，无零点。−2 在正增益根轨迹上吗？",
+        "promptEN": "Poles at 0 and −4, no zeros. Is −2 on the positive-gain locus?",
+        "answer": "在/Yes",
+        "options": [
+          "在/Yes",
+          "不在/No"
+        ],
+        "why": "−2 右侧只有 0，一个是奇数。",
+        "whyEN": "Only the pole at zero lies to the right."
+      },
+      {
+        "id": "13-3",
+        "prompt": "开环极点为 0、−4，无零点。−5 在正增益根轨迹上吗？",
+        "promptEN": "Poles at 0 and −4, no zeros. Is −5 on the positive-gain locus?",
+        "answer": "不在/No",
+        "options": [
+          "不在/No",
+          "在/Yes"
+        ],
+        "why": "右侧有两个极点，数量为偶数。",
+        "whyEN": "Two poles lie to the right, an even count."
+      },
+      {
+        "id": "13-4",
+        "prompt": "K/[s(s+4)] 单位负反馈，两个实根重合时的 s 是多少？",
+        "promptEN": "With unity negative feedback and K/[s(s+4)], where do the real roots meet?",
+        "answer": "-2",
+        "options": [],
+        "why": "s²+4s+K = (s+2)²+K−4，K = 4 时重根为 −2。",
+        "whyEN": "Complete the square. At K = 4 both roots equal −2."
+      }
+    ]
+  },
+  {
+    "title": "频率响应",
+    "titleEN": "Frequency response",
+    "tip": "令 s = jω。幅值看模，相位看角度，分贝值为 20 log₁₀ 幅值。",
+    "tipEN": "Set s = jω. Magnitude is the modulus, phase is the angle, and gain in dB is 20 log₁₀ of the magnitude.",
+    "rows": [
+      {
+        "id": "14-0",
+        "prompt": "G = 1/(s+1)，ω = 0 时幅值是多少？",
+        "promptEN": "Find the magnitude of 1/(s+1) at ω = 0.",
+        "answer": "1",
+        "options": [],
+        "why": "代入 s = 0 得 1。",
+        "whyEN": "At zero frequency G = 1."
+      },
+      {
+        "id": "14-1",
+        "prompt": "G = 1/(s+1)，ω = 1 时相位为多少度？",
+        "promptEN": "Find the phase of 1/(s+1) at ω = 1 in degrees.",
+        "answer": "-45",
+        "options": [],
+        "why": "1+j 的相角是 45°，取倒数后变为 −45°。",
+        "whyEN": "The reciprocal negates the 45° angle of 1+j."
+      },
+      {
+        "id": "14-2",
+        "prompt": "幅值为 10，对应多少 dB？",
+        "promptEN": "Convert magnitude 10 to dB.",
+        "answer": "20",
+        "options": [],
+        "why": "20 log₁₀ 10 = 20。",
+        "whyEN": "The base-ten logarithm of ten is one."
+      },
+      {
+        "id": "14-3",
+        "prompt": "幅值为 0.1，对应多少 dB？",
+        "promptEN": "Convert magnitude 0.1 to dB.",
+        "answer": "-20",
+        "options": [],
+        "why": "20 log₁₀ 0.1 = −20。",
+        "whyEN": "The logarithm is −1."
+      },
+      {
+        "id": "14-4",
+        "prompt": "G = 1/s，在正频率下相位为多少度？",
+        "promptEN": "Find the phase of 1/s in degrees at positive frequency.",
+        "answer": "-90",
+        "options": [],
+        "why": "1/(jω) = −j/ω，指向负虚轴。",
+        "whyEN": "The response points down the imaginary axis."
+      }
+    ]
+  },
+  {
+    "title": "伯德图与稳定裕度",
+    "titleEN": "Bode plots and margins",
+    "tip": "一阶极点使渐近斜率减少 20 dB/dec。常规单交越系统在 0 dB 处的相位裕度为 180° + 开环相位。",
+    "tipEN": "Each first-order pole lowers the asymptotic slope by 20 dB/dec. For a standard single crossover, phase margin equals 180° plus phase at 0 dB.",
+    "rows": [
+      {
+        "id": "15-0",
+        "prompt": "1/(0.2s+1) 的转折频率是多少 rad/s？",
+        "promptEN": "Find the corner frequency of 1/(0.2s+1) in rad/s.",
+        "answer": "5",
+        "options": [],
+        "why": "转折频率为时间常数的倒数。",
+        "whyEN": "Compute 1/0.2."
+      },
+      {
+        "id": "15-1",
+        "prompt": "两个一阶惯性环节串联，高频渐近斜率是多少 dB/dec？",
+        "promptEN": "Two first-order lags in series. Find the high-frequency slope in dB/dec.",
+        "answer": "-40",
+        "options": [],
+        "why": "每个贡献 −20，两者相加。",
+        "whyEN": "Add two slopes of −20."
+      },
+      {
+        "id": "15-2",
+        "prompt": "0 dB 处相位为 −135°，相位裕度是多少度？",
+        "promptEN": "Phase at 0 dB is −135°. Find phase margin in degrees.",
+        "answer": "45",
+        "options": [],
+        "why": "180 − 135 = 45。",
+        "whyEN": "Add 180° to −135°."
+      },
+      {
+        "id": "15-3",
+        "prompt": "0 dB 处相位为 −195°，相位裕度是多少度？",
+        "promptEN": "Phase at 0 dB is −195°. Find phase margin in degrees.",
+        "answer": "-15",
+        "options": [],
+        "why": "180 − 195 = −15，负号要保留。",
+        "whyEN": "The phase is 15° below −180°."
+      },
+      {
+        "id": "15-4",
+        "prompt": "相位为 −180° 时增益为 −8 dB，增益裕度是多少 dB？",
+        "promptEN": "At −180° the gain is −8 dB. Find the gain margin in dB.",
+        "answer": "8",
+        "options": [],
+        "why": "从 −8 dB 到 0 dB 还差 8 dB。",
+        "whyEN": "It takes an 8 dB increase to reach unity gain."
+      }
+    ]
+  },
+  {
+    "title": "PID 与校正",
+    "titleEN": "PID and compensation",
+    "tip": "P 看当前偏差，I 累加过去偏差，D 看偏差变化率。用理想模型 u = Kp·e + Ki·∫e dt + Kd·de/dt。",
+    "tipEN": "P uses current error, I accumulates it, and D uses its rate of change. The ideal output is the sum of these terms.",
+    "rows": [
+      {
+        "id": "16-0",
+        "prompt": "Kp = 3，当前偏差为 −2，比例项是多少？",
+        "promptEN": "Kp = 3 and error is −2. Find the proportional term.",
+        "answer": "-6",
+        "options": [],
+        "why": "3 × (−2) = −6。",
+        "whyEN": "Multiply gain by signed error."
+      },
+      {
+        "id": "16-1",
+        "prompt": "积分初值为零，偏差恒为 2，持续 4 秒，Ki = 0.5，积分项是多少？",
+        "promptEN": "Zero initial integral, error 2 for 4 s, Ki = 0.5. Find the I term.",
+        "answer": "4",
+        "options": [],
+        "why": "积分面积为 8，乘 0.5 得 4。",
+        "whyEN": "The area is 8. Multiply by 0.5."
+      },
+      {
+        "id": "16-2",
+        "prompt": "偏差变化率为 −3，Kd = 2，微分项是多少？",
+        "promptEN": "Error rate is −3 and Kd = 2. Find the D term.",
+        "answer": "-6",
+        "options": [],
+        "why": "微分增益乘变化率。",
+        "whyEN": "Multiply the rate by 2."
+      },
+      {
+        "id": "16-3",
+        "prompt": "哪一项对高频测量噪声最敏感？",
+        "promptEN": "Which ideal term is most sensitive to high-frequency measurement noise?",
+        "answer": "微分/D",
+        "options": [
+          "微分/D",
+          "积分/I",
+          "比例/P"
+        ],
+        "why": "快速变化会产生很大的导数。",
+        "whyEN": "Fast fluctuations produce large derivatives."
+      },
+      {
+        "id": "16-4",
+        "prompt": "希望在交越频率附近增加正相位，通常使用哪种校正？",
+        "promptEN": "Which compensator typically adds positive phase near crossover?",
+        "answer": "超前/Lead",
+        "options": [
+          "超前/Lead",
+          "滞后/Lag"
+        ],
+        "why": "超前网络能在选定频段提供正相位。",
+        "whyEN": "Lead compensation adds phase over a selected band."
+      }
+    ]
+  },
+  {
+    "title": "状态空间入门",
+    "titleEN": "State space",
+    "tip": "连续线性系统 x′ = Ax + Bu，y = Cx + Du。n 个状态、m 个输入、p 个输出对应不同矩阵维度。",
+    "tipEN": "For x′ = Ax + Bu and y = Cx + Du, dimensions depend on n states, m inputs and p outputs.",
+    "rows": [
+      {
+        "id": "17-0",
+        "prompt": "3 个状态，状态矩阵 A 有几行？",
+        "promptEN": "For three states, how many rows does A have?",
+        "answer": "3",
+        "options": [],
+        "why": "每个状态对应一条状态方程，A 为 3 × 3。",
+        "whyEN": "Each state needs one equation, so A is 3 by 3."
+      },
+      {
+        "id": "17-1",
+        "prompt": "3 个状态、2 个输入，B 有几列？",
+        "promptEN": "With three states and two inputs, how many columns does B have?",
+        "answer": "2",
+        "options": [],
+        "why": "B 为 n × m，列数等于输入数。",
+        "whyEN": "B has one column per input."
+      },
+      {
+        "id": "17-2",
+        "prompt": "3 个状态、1 个输出，C 有几列？",
+        "promptEN": "With three states and one output, how many columns does C have?",
+        "answer": "3",
+        "options": [],
+        "why": "C 为 p × n，所以是 1 × 3。",
+        "whyEN": "C maps three states to one output."
+      },
+      {
+        "id": "17-3",
+        "prompt": "若 x′ = −2x + 3u，x = 4，u = 1，求 x′。",
+        "promptEN": "For x′ = −2x + 3u, x = 4 and u = 1, find x′.",
+        "answer": "-5",
+        "options": [],
+        "why": "−8 + 3 = −5。",
+        "whyEN": "Substitute the state and input to get −5."
+      },
+      {
+        "id": "17-4",
+        "prompt": "A 为对角矩阵，对角元是 −1、−3。零输入时状态趋向哪里？",
+        "promptEN": "A is diagonal with entries −1 and −3. With zero input, where does the state tend?",
+        "answer": "原点/Origin",
+        "options": [
+          "原点/Origin",
+          "无穷远/Infinity",
+          "持续振荡/Oscillation"
+        ],
+        "why": "两个特征值都为负，两项指数都衰减至零。",
+        "whyEN": "Both eigenvalues are negative, so both modes decay to zero."
+      }
+    ]
+  }
+]
