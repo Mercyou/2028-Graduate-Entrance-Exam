@@ -651,7 +651,829 @@ may have \u4FDD\u7559\u63A8\u6D4B\u3002certainly \u548C must \u628A\u5C1A\u672A\
 \u8981\u9A8C\u8BC1\u81EA\u884C\u8F66\u9053\u662F\u5426\u6709\u5173\uFF0C\u81F3\u5C11\u8981\u6838\u5BF9\u5EFA\u8BBE\u65F6\u95F4\u662F\u5426\u5728\u53D8\u5316\u4E4B\u524D\uFF0C\u4EE5\u53CA\u5C45\u6C11\u4E3A\u4F55\u6539\u6362\u51FA\u884C\u65B9\u5F0F\u3002
 \u6570\u636E\u8BF4\u660E\u9A91\u8F66\u5360\u6BD4\u589E\u52A0\uFF0C\u8DB3\u4EE5\u652F\u6301\u8C03\u67E5\u8DEF\u7EBF\u9700\u6C42\uFF0C\u4F46\u4E0D\u80FD\u9884\u6D4B\u8D8B\u52BF\u6C38\u8FDC\u6301\u7EED\uFF0C\u4E5F\u4E0D\u80FD\u63A8\u5BFC\u5E94\u7ACB\u5373\u5173\u95ED\u9053\u8DEF\u3002`.split(`
 `);function bd({id:e,selected:a}){let t=ia[e],l=G[t.u],u=+e.slice(1,e.indexOf("q")),o=+e.split("q")[1],s=Fr[u*5+o],d=Qe(t.u),i=Object.entries(t.notes).filter(([,h])=>h),c=t.why.match(/“([^”]+)”/)?.[1],p=d===3&&c?l.passage.split(/(?<=[.!?])\s+/).find(h=>h.includes(c)):null,L=d===2?l.passage.split(/(?<=[.!?])\s+/).find(h=>h.includes("("+(o+1)+")"))?.replace("("+(o+1)+")",t.answer):null;return(0,J.jsxs)("div",{className:"explanation",children:[(0,J.jsxs)("h4",{children:["\u6B63\u786E\u7B54\u6848 \xB7 ",t.answer]}),(0,J.jsx)("p",{children:t.why}),p&&(0,J.jsx)("blockquote",{children:p}),L&&(0,J.jsx)("blockquote",{children:L}),a!==t.answer&&t.notes[a]&&(0,J.jsxs)("p",{children:[(0,J.jsxs)("strong",{children:["\u4F60\u9009\u7684\u300C",a,"\u300D"]}),(0,J.jsx)("br",{}),t.notes[a]]}),s&&(0,J.jsxs)(J.Fragment,{children:[(0,J.jsx)("h4",{children:"\u600E\u4E48\u60F3"}),(0,J.jsx)("p",{children:s})]}),u>=20&&!i.length&&(0,J.jsxs)("p",{children:[(0,J.jsx)("b",{children:"\u590D\u6838\u65B9\u6CD5"}),"\u3000",d===3?"\u628A\u9009\u9879\u7684\u4E3B\u8BED\u3001\u65F6\u95F4\u3001\u6570\u91CF\u548C\u8BED\u6C14\u4E0E\u6750\u6599\u9010\u9879\u5BF9\u9F50\uFF0C\u6392\u9664\u7F3A\u5C11\u539F\u6587\u4F9D\u636E\u7684\u63A8\u65AD\u3002":l.tip]}),(0,J.jsx)("p",{lang:"en",children:t.reason}),!!i.length&&(0,J.jsxs)("details",{"data-native":!0,children:[(0,J.jsx)("summary",{children:"\u9010\u9879\u8FA8\u6790"}),i.map(([h,g])=>(0,J.jsxs)("p",{children:[(0,J.jsx)("b",{children:h}),"\u3000",g]},h))]}),l.cn&&(0,J.jsxs)("details",{"data-native":!0,children:[(0,J.jsx)("summary",{children:"\u67E5\u770B\u5168\u6587\u8BD1\u610F"}),(0,J.jsx)("p",{children:l.cn})]})]})}var wS=Fr.length;var Tp=Ca(Cp()),n=Ca(Iu()),or=["\u9996\u9875","\u8BFE\u7A0B","\u7EC3\u4E60","\u590D\u4E60","\u6211\u7684"],rI=[Va,cu,hu,mu,ha],fI=[tu,Xa,ll,Lu,lu,ul,ol,ha],vp="english204.history.v1";function sr(e){let a=e.slice();for(let t=a.length-1;t>0;t--){let l=Math.floor(Math.random()*(t+1));[a[t],a[l]]=[a[l],a[t]]}return a}var Co=()=>window.scrollTo(0,0);function wp(e,a,t){let l=document.createElement("a"),u=URL.createObjectURL(new Blob([a],{type:t}));l.href=u,l.download=e,document.body.appendChild(l),l.click(),l.remove(),setTimeout(()=>URL.revokeObjectURL(u),3e4)}function cI(){let[e,a]=(0,ne.useState)("20:30");function t(){let l=new Date,[u,o]=e.split(":").map(Number);l.setHours(u,o,0,0),+l<Date.now()&&l.setDate(l.getDate()+1);let s=d=>Wt(d).replaceAll("-","")+"T"+d.toTimeString().slice(0,8).replaceAll(":","");wp("English204.ics",["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mercyou//English204//CN","BEGIN:VEVENT","UID:204-"+(crypto.randomUUID?.()??Date.now()+"-"+Math.random())+"@mercyou","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z","DTSTART:"+s(l),"DTEND:"+s(new Date(+l+9e5)),"RRULE:FREQ=DAILY","SUMMARY:\u8003\u7814\u82F1\u8BED\u4E8C \xB7 \u6BCF\u65E5\u4E94\u9898",...location.protocol==="https:"?["URL:"+location.origin]:[],"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:\u5F00\u59CB\u7EC3\u4E60","TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR"].join(`\r
-`),"text/calendar")}return(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("h3",{children:[(0,n.jsx)(au,{}),"\u6BCF\u65E5\u63D0\u9192"]}),(0,n.jsx)("p",{children:"\u9009\u62E9\u5F53\u5730\u65F6\u95F4\uFF0C\u4E0B\u8F7D\u5E76\u5BFC\u5165\u7CFB\u7EDF\u65E5\u5386\uFF0C\u5373\u53EF\u6BCF\u5929\u63D0\u9192\u3002"}),(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("input",{"aria-label":"\u6BCF\u65E5\u65F6\u95F4",type:"time",value:e,onChange:l=>a(l.target.value)}),(0,n.jsx)("button",{className:"soft",onClick:t,disabled:!e,children:"\u4E0B\u8F7D\u65E5\u5386"})]})]})}var Wt=(e=new Date)=>[e.getFullYear(),String(e.getMonth()+1).padStart(2,"0"),String(e.getDate()).padStart(2,"0")].join("-");function dr(){try{return JSON.parse(localStorage.getItem(vp)||"[]")}catch{return[]}}function hI(e,a){return Array.from(new globalThis.Map([...e,...a].map(t=>[t.id,t])).values()).sort((t,l)=>t.t-l.t)}function bp(){let[e,a]=(0,ne.useState)(0),[t,l]=(0,ne.useState)([]),[u,o]=(0,ne.useState)("\u4EC5\u672C\u673A"),[s,d]=(0,ne.useState)(null),[i,c]=(0,ne.useState)(""),[p,L]=(0,ne.useState)(null),[h,g]=(0,ne.useState)(""),[C,w]=(0,ne.useState)(""),[A,f]=(0,ne.useState)(-1),[r,m]=(0,ne.useState)(-1),[y,b]=(0,ne.useState)(""),[B,v]=(0,ne.useState)(!1),[M,D]=(0,ne.useState)([]),[q,Ne]=(0,ne.useState)(-1),vo=(0,ne.useRef)(!1);function Ae(){g(Wt()),o("\u4EC5\u672C\u673A"),l(dr())}(0,ne.useEffect)(()=>{l(dr()),Ae();let I=setInterval(()=>{document.hidden||Ae()},6e4);return window.addEventListener("online",Ae),window.addEventListener("focus",Ae),()=>{clearInterval(I),window.removeEventListener("online",Ae),window.removeEventListener("focus",Ae)}},[]);let Be=Object.fromEntries(t.map(I=>[I.q,I])),wo=I=>G[I].rows.filter(S=>Be[S.id]?.ok).length,ir=G.filter((I,S)=>wo(S)===5).length,Sa=G.findIndex((I,S)=>wo(S)<5),vt=Sa<0?0:Sa,bo=Mt.filter(I=>Be[I.id]?.ok).length,id=t.filter(I=>ia[I.q]),wt=Object.keys(Be).filter(I=>ia[I]).filter(I=>{let S=Be[I],R=0;for(let X of t.slice().reverse())if(X.q===I){if(!X.ok)break;R++}return!S.ok||Date.now()-S.t>=[1,3,7,15,30][Math.min(R-1,4)]*864e5}).sort((I,S)=>Number(Be[I].ok)-Number(Be[S].ok)),To=[...new Set(id.filter(I=>!I.ok).map(I=>I.q))],Jl=new Set(id.filter(I=>I.day===h).map(I=>I.q)).size,$l=new Set(t.map(I=>I.day)),nr=0,Qt=new Date;for($l.has(Wt(Qt))||Qt.setDate(Qt.getDate()-1);$l.has(Wt(Qt));)nr++,Qt.setDate(Qt.getDate()-1);let Ie=s?ia[s.list[s.pos]]:void 0;function bt(I){d(null),L(null),a(I),f(-1),m(-1),Ne(-1),c(""),w(""),Co(),window.speechSynthesis?.cancel()}function nd(I){f(I),d(null),Co()}function rd(I=-1){let S=sr(Mt.filter(Q=>I<0||Qe(Q.u)===I)).sort((Q,Kt)=>(Be[Q.id]?.t||0)-(Be[Kt.id]?.t||0)),R=new Set,X=[];for(let Q of S)if(!R.has(Q.u)&&(X.push(Q.id),R.add(Q.u),X.length===5))break;return X}function ja(I,S){I.length&&(d({list:I,title:S,total:I.length,pos:0,score:0,options:sr(ia[I[0]].options)}),f(-1),c(""),L(null),w(""),Co())}function rr(I,S=!1){let R=G[I].rows,X=R.filter(Q=>!Be[Q.id]?.ok);ja((S||!X.length?R:X).map(Q=>Q.id),G[I].name)}function fd(I,S,R,X){let Q={id:crypto.randomUUID?.()??Date.now()+"-"+Math.random(),q:I,mode:S,t:Date.now(),day:Wt(),answer:R,ok:X},Kt=hI(dr(),[Q]);try{localStorage.setItem(vp,JSON.stringify(Kt))}catch{w("\u672C\u673A\u65E0\u6CD5\u4FDD\u5B58\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u5B58\u50A8\u7A7A\u95F4\u3002");return}return l(Kt),o("\u4FDD\u5B58\u4E2D"),Ae(),Q}function fr(){if(!(!s||!Ie))if(p){let I=p.ok?s.list:s.list.concat(Ie.id),S=s.pos+1;d({...s,list:I,pos:S,score:s.score+Number(p.ok&&s.pos<s.total),options:S<I.length?sr(ia[I[S]].options):[]}),c(""),L(null),window.speechSynthesis?.cancel(),Co()}else{if(!i)return;let I=fd(Ie.id,s.pos>=s.total?"\u672C\u8F6E\u8BA2\u6B63":s.title,i,i===Ie.answer);I&&L(I)}}(0,ne.useEffect)(()=>{function I(S){if(!(S.isComposing||S.repeat||S.ctrlKey||S.altKey||S.metaKey||!Ie||!s)){if(S.key==="Enter"){if(S.target instanceof HTMLElement&&S.target.closest("[data-native]"))return;S.preventDefault(),fr()}else if(!p&&/^[1-7]$/.test(S.key)){let R=s.options[Number(S.key)-1];R&&c(R)}}}return document.addEventListener("keydown",I),()=>document.removeEventListener("keydown",I)});function cr(I){if(!window.speechSynthesis){w("\u5F53\u524D\u6D4F\u89C8\u5668\u6CA1\u6709\u82F1\u6587\u6717\u8BFB\u529F\u80FD\u3002");return}let S=new SpeechSynthesisUtterance(I);S.lang="en-US",S.rate=.92,S.onerror=R=>{R.error!=="canceled"&&R.error!=="interrupted"&&w("\u6717\u8BFB\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u8BBE\u5907\u7684\u82F1\u8BED\u8BED\u97F3\u5305\u3002")},window.speechSynthesis.cancel(),window.speechSynthesis.speak(S)}function cd(I){m(I),b(localStorage.getItem("draft"+I)??Be["w"+I]?.answer??""),v(!1),D([]),Co()}let hd=I=>(0,n.jsxs)("div",{className:"row close",children:[(0,n.jsx)("b",{children:I}),(0,n.jsx)("button",{"data-native":!0,className:"circle","aria-label":"\u9000\u51FA",onClick:()=>bt(e),children:(0,n.jsx)(yu,{})})]}),hr=C&&(0,n.jsx)("p",{role:"alert",className:"bad",children:C});if(r>=0){let I=Bo[r];return(0,n.jsxs)("main",{className:"slim",children:[hd(I.title),(0,n.jsxs)("div",{className:"sheet",children:[(0,n.jsx)("h2",{children:I.en}),(0,n.jsx)("p",{children:I.cn}),I.content&&(0,n.jsx)("p",{className:"passage",children:I.content}),I.chart&&(0,n.jsxs)("div",{className:"chart",children:[(0,n.jsx)("b",{children:"Main purpose of library visits"}),(0,n.jsx)("p",{children:"2019 \u6D45\u7EFF\u30002024 \u6DF1\u7EFF"}),["Borrowing","Study","Events"].map((S,R)=>(0,n.jsxs)("div",{className:"bars",children:[S,(0,n.jsx)("div",{children:[[60,30,10][R],[40,40,20][R]].map((X,Q)=>(0,n.jsxs)("div",{style:{width:X+"%"},children:[X,"%"]},Q))})]},S))]}),(0,n.jsx)("textarea",{"aria-label":"\u6211\u7684\u7B54\u6848",maxLength:3e3,placeholder:r?"Write your answer here\u2026":"\u8F93\u5165\u4F60\u7684\u8BD1\u6587\u2026",value:y,onChange:S=>{b(S.target.value),localStorage.setItem("draft"+r,S.target.value),D([]),v(!1)}}),(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("small",{children:"\u8349\u7A3F\u4EC5\u4FDD\u5B58\u5728\u672C\u673A"}),(0,n.jsx)("b",{children:r?(y.match(/[a-zA-Z]+(?:['’-][A-Za-z]+)*/g)||[]).length+" \u8BCD":y.trim().length+" \u5B57"})]}),B?(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)("h3",{children:["\u53C2\u8003",r?"\u8303\u6587":"\u8BD1\u6587"]}),(0,n.jsx)("p",{className:"passage",children:I.sample}),(0,n.jsx)("h3",{children:"\u9010\u9879\u81EA\u8BC4"}),(0,n.jsx)("p",{children:"\u52FE\u9009\u5DF2\u505A\u5230\u7684\u9879\u76EE\u3002\u53EF\u4FEE\u6539\u539F\u7A3F\u540E\u91CD\u65B0\u5BF9\u7167\u3002"}),I.check.map((S,R)=>(0,n.jsxs)("label",{className:"check",children:[(0,n.jsx)("input",{type:"checkbox",checked:!!M[R],onChange:()=>D(I.check.map((X,Q)=>R===Q?!M[Q]:!!M[Q]))}),S]},S)),(0,n.jsxs)("button",{className:"primary full",onClick:()=>{fd("w"+r,I.title,y,M.filter(Boolean).length===3)&&(localStorage.removeItem("draft"+r),bt(4))},children:["\u4FDD\u5B58\u4F5C\u54C1\u4E0E\u81EA\u8BC4 \xB7 ",M.filter(Boolean).length," / 3"]})]}):(0,n.jsxs)("button",{className:"primary full",disabled:!y.trim(),onClick:()=>v(!0),children:["\u5BF9\u7167\u53C2\u8003",r?"\u8303\u6587":"\u8BD1\u6587"]}),hr]})]})}if(A>=0){let I=G[A],S=wo(A);return(0,n.jsxs)("main",{className:"slim",children:[hd("\u7B2C "+(A+1)+" \u5173 \xB7 "+At[Qe(A)]),(0,n.jsxs)("section",{className:"sheet",children:[(0,n.jsxs)("span",{className:"tag",children:[(0,n.jsx)(fu,{}),"\u8BFE\u524D\u8BB2\u89E3"]}),(0,n.jsx)("h1",{children:I.name}),(0,n.jsx)("div",{className:"eng",children:I.title}),(0,n.jsx)("h3",{children:"\u8FD9\u4E00\u5173\u600E\u4E48\u505A"}),(0,n.jsx)("p",{children:I.tip}),(0,n.jsx)("p",{lang:"en",children:I.guide}),(0,n.jsxs)("button",{className:"primary full",onClick:()=>rr(A),children:[(0,n.jsx)(sl,{fill:"currentColor"}),S===5?"\u518D\u6B21\u7EC3\u4E60":S?"\u7EE7\u7EED\u7EC3\u4E60":"\u5F00\u59CB\u7B54\u9898"," \xB7 ",S===5?5:5-S," \u9898"]}),S>0&&S<5&&(0,n.jsx)("button",{className:"text full",onClick:()=>rr(A,!0),children:"\u4ECE\u5934\u7EC3\u4E60\u5168\u90E8 5 \u9898"})]})]})}if(s){let{title:I,pos:S,total:R,list:X,score:Q,options:Kt}=s,Jt=G[Ie?.u??0];return(0,n.jsxs)("main",{className:"slim",children:[hd(I),Ie?(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("b",{children:S>=R?"\u9519\u9898\u91CD\u7EC3 \xB7 \u5269\u4F59 "+(X.length-S)+" \u9898":At[Qe(Ie.u)]+" \xB7 "+(S+1)+" / "+R}),(0,n.jsx)("small",{children:"\u6570\u5B57\u952E\u9009\u62E9 \xB7 \u56DE\u8F66\u786E\u8BA4"})]}),(0,n.jsx)("progress",{value:S,max:X.length}),(0,n.jsxs)("div",{className:"sheet quiz",children:[Jt.passage&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("b",{children:"\u9605\u8BFB\u6750\u6599"}),(0,n.jsxs)("button",{"data-native":!0,className:"text",onClick:()=>cr(Jt.passage),children:[(0,n.jsx)(dl,{}),"\u6717\u8BFB"]})]}),(0,n.jsx)("p",{className:"passage",children:Qe(Ie.u)===2?Jt.passage.split(/(\(\d\))/).map((be,pd)=>be==="("+(Jt.rows.indexOf(Ie)+1)+")"?(0,n.jsx)("mark",{children:be},pd):be):Jt.passage})]}),(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("h2",{lang:"en",children:Ie.en}),!Jt.passage&&(0,n.jsx)("button",{"data-native":!0,className:"circle","aria-label":"\u6717\u8BFB",onClick:()=>cr(Ie.en),children:(0,n.jsx)(dl,{})})]}),(0,n.jsx)("p",{children:Ie.zh}),Kt.map((be,pd)=>(0,n.jsxs)("button",{"aria-pressed":be===i,disabled:!!p,className:"option "+(p?be===Ie.answer?"good":be===i?"bad":"":i===be?"chosen":""),onClick:()=>c(be),children:[(0,n.jsx)("b",{children:"ABCDEFG"[pd]}),be,p&&be===Ie.answer&&(0,n.jsx)(tl,{})]},be)),p&&(0,n.jsxs)("section",{className:"feedback "+(p.ok?"good":"bad"),role:"status",children:[(0,n.jsx)("b",{children:p.ok?"\u56DE\u7B54\u6B63\u786E":"\u672C\u8F6E\u672B\u5C3E\u518D\u7EC3\u4E00\u6B21"}),(0,n.jsx)(bd,{id:Ie.id,selected:i})]}),!p&&!i&&(0,n.jsx)("button",{className:"text full",onClick:()=>{let be=fd(Ie.id,s.title,"\u8FD8\u4E0D\u4F1A",!1);be&&(c(be.answer),L(be))},children:"\u8FD8\u4E0D\u4F1A\uFF0C\u67E5\u770B\u63A8\u5BFC\u4E0E\u89E3\u6790"}),hr,(0,n.jsx)("button",{className:"primary full",disabled:!i,onClick:fr,children:p?S===X.length-1&&p.ok?"\u5B8C\u6210\u672C\u8F6E":"\u4E0B\u4E00\u9898":"\u63D0\u4EA4\u7B54\u6848"})]})]}):(0,n.jsxs)("section",{className:"sheet center",children:[(0,n.jsx)(va,{size:56}),(0,n.jsx)("h1",{children:"\u672C\u8F6E\u5B8C\u6210"}),(0,n.jsxs)("p",{children:["\u9996\u8F6E\u7B54\u5BF9 ",Q," / ",R," \u9898",R>Q?"\uFF0C\u9519\u9898\u5DF2\u5168\u90E8\u8BA2\u6B63\u3002":"\uFF0C\u5168\u90E8\u6B63\u786E\u3002"]}),Sa>=0&&(0,n.jsxs)("button",{className:"primary full",onClick:()=>nd(Sa),children:["\u7EE7\u7EED\u5B66\u4E60 \xB7 ",G[Sa].name]}),(0,n.jsxs)("button",{className:"text full",onClick:()=>bt(e),children:["\u8FD4\u56DE",or[e]]})]})]})}let mr=G[vt],Ap=Qe(vt)<2?5:10;function pr(I){let S=G[I],R=wo(I),X=Qe(I),Q=fI[X];return(0,n.jsxs)("button",{className:"tile "+(I===Sa?"now":""),onClick:()=>nd(I),children:[(0,n.jsx)("span",{className:"square c"+X,children:(0,n.jsx)(Q,{})}),(0,n.jsxs)("span",{className:"grow",children:[(0,n.jsxs)("b",{children:[I+1,". ",S.name,Sa===I&&(0,n.jsx)("em",{children:"\u5F53\u524D"})]}),(0,n.jsx)("small",{children:S.title})]}),R===5?(0,n.jsx)(va,{className:"green"}):(0,n.jsxs)("small",{children:[R," / 5"]}),(0,n.jsx)(Za,{size:18})]},I)}let md=(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("h2",{children:"\u4ECA\u65E5\u76EE\u6807"}),(0,n.jsx)(gu,{className:"green"})]}),(0,n.jsxs)("div",{className:"goal",children:[(0,n.jsx)("div",{className:"ring",style:{background:"conic-gradient(#0d8968 "+Math.min(Jl*20,100)+"%,#e6f1ec 0)"},children:(0,n.jsxs)("strong",{children:[Math.min(Jl*20,100),"%"]})}),(0,n.jsxs)("div",{children:[(0,n.jsxs)("strong",{children:[Jl," ",(0,n.jsx)("small",{children:"/ 5 \u9898"})]}),(0,n.jsx)("div",{children:Jl>=5?"\u76EE\u6807\u5DF2\u8FBE\u6210":"\u518D\u7EC3 "+(5-Jl)+" \u9898\u8FBE\u6807"})]})]}),(0,n.jsx)("div",{className:"week",children:Array.from({length:7},(I,S)=>{let R=new Date;return R.setDate(R.getDate()-6+S),(0,n.jsxs)("div",{children:[(0,n.jsx)("small",{children:h?"\u65E5\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D"[R.getDay()]:"\xB7"}),(0,n.jsx)("span",{className:$l.has(Wt(R))?"studied":S===6?"thisday":"",children:$l.has(Wt(R))?(0,n.jsx)(tl,{size:16}):h?R.getDate():"\xB7"})]},S)})})]}),Mp=(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u4E13\u9879\u8BAD\u7EC3"}),["\u82F1\u8BD1\u6C49","\u5E94\u7528\u6587","\u56FE\u8868\u4F5C\u6587"].map((I,S)=>{let R=[ul,ol,ha][S];return(0,n.jsxs)("button",{className:"shortcut",onClick:()=>cd([0,1,3][S]),children:[(0,n.jsx)(R,{}),I,(0,n.jsx)(Za,{size:17})]},I)})]}),kp=(0,n.jsxs)("section",{className:"panel",children:[(0,n.jsxs)("div",{className:"row heading",children:[(0,n.jsx)("h2",{children:"\u8BFE\u7A0B\u8DEF\u7EBF"}),(0,n.jsxs)("button",{className:"text",onClick:()=>bt(1),children:["\u5168\u90E8 ",G.length," \u5173",(0,n.jsx)(Za,{size:16})]})]}),G.map((I,S)=>S>=Math.min(G.length-5,vt)&&S<Math.min(G.length-5,vt)+5&&pr(S))]}),Dp=(0,n.jsxs)("section",{className:"panel",children:[(0,n.jsxs)("div",{className:"row heading",children:[(0,n.jsx)("h2",{children:"\u7FFB\u8BD1\u4E0E\u5199\u4F5C"}),(0,n.jsx)("small",{children:"\u5B9E\u5199 \xB7 \u81EA\u8BC4"})]}),Bo.map((I,S)=>(0,n.jsxs)("button",{className:"tile",onClick:()=>cd(S),children:[(0,n.jsx)("span",{className:"square c"+(S+2),children:(0,n.jsx)(Ya,{})}),(0,n.jsxs)("span",{className:"grow",children:[(0,n.jsx)("b",{children:I.title}),(0,n.jsx)("small",{children:Be["w"+S]?Be["w"+S].ok?"\u5DF2\u5B8C\u6210":"\u5EFA\u8BAE\u4FEE\u6539":S===0?"\u6574\u6BB5\u7FFB\u8BD1":S===3?"\u7EA6 150 \u8BCD":"\u7EA6 100 \u8BCD"})]}),(0,n.jsx)(Za,{})]},S))]}),gr=(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u5386\u5E74\u771F\u9898"}),(0,n.jsx)("p",{children:"\u65B0\u4E1C\u65B9\u6574\u7406\u7684\u82F1\u8BED\u4E8C\u8BD5\u9898\uFF0C\u70B9\u51FB\u5728\u65B0\u7A97\u53E3\u67E5\u770B\u3002\u7AD9\u5185\u4E3A\u539F\u521B\u7EC3\u4E60\uFF0C\u5916\u90E8\u7B54\u9898\u4E0D\u8BA1\u5165\u8FDB\u5EA6\u3002"}),Nr.map(([I,S])=>(0,n.jsxs)("a",{href:S,target:"_blank",rel:"noreferrer",children:[I," \u5E74\u82F1\u8BED\u4E8C",(0,n.jsx)(nu,{size:16})]},I))]}),Lr=(0,n.jsxs)("div",{className:"stack",children:[md,Mp]});return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("header",{children:(0,n.jsxs)("div",{className:"bar",children:[(0,n.jsxs)("button",{className:"brand",onClick:()=>bt(0),children:[(0,n.jsx)("img",{src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMDg2YjU4IiByeD0iMTQiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNOCAxM1ExNiAxMiAyMi41IDE3VjM3UTE2IDMyIDggMzNaTTQwIDEzUTMyIDEyIDI1LjUgMTdWMzdRMzIgMzIgNDAgMzNaIi8+PGNpcmNsZSBjeD0iMjQiIGN5PSIxMCIgcj0iNCIgZmlsbD0iI2ZmZDE2ZSIvPjwvc3ZnPgo=",width:39,height:39,alt:""}),"Mercyou ",(0,n.jsx)("span",{children:"Academy"})]}),(0,n.jsx)("nav",{children:or.map((I,S)=>{let R=rI[S];return(0,n.jsxs)("button",{className:e===S?"active":"",onClick:()=>bt(S),children:[(0,n.jsx)(R,{}),I,S===3&&wt.length>0&&(0,n.jsx)("em",{children:wt.length})]},S)})}),(0,n.jsxs)("button",{className:"sync",onClick:Ae,title:"\u5237\u65B0\u672C\u673A\u8BB0\u5F55",children:[u.includes("\u672C\u673A")?(0,n.jsx)(su,{}):(0,n.jsx)(du,{}),u]})]})}),(0,n.jsxs)("main",{children:[(0,n.jsxs)("div",{className:"row intro",children:[(0,n.jsxs)("h1",{children:[e===0?"\u8003\u7814\u82F1\u8BED\uFF08\u4E8C\uFF09":or[e],!e&&(0,n.jsx)("small",{children:"204"})]}),(0,n.jsxs)("div",{className:"streak",children:[(0,n.jsx)(ru,{fill:"#ffae51",stroke:"#ee8320"}),"\u8FDE\u7EED ",nr," \u5929"]})]}),e===0&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)("section",{className:"hero",children:[(0,n.jsx)("img",{className:"art",alt:"",src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmaWxsPSJub25lIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8bWFzayBpZD0ibSI+PHBhdGggZmlsbD0idXJsKCNmYWRlKSIgZD0iTTAgMEg2MDBWMzAwSDB6Ii8+PC9tYXNrPgo8cGF0dGVybiBpZD0id2luZG93IiB3aWR0aD0iOSIgaGVpZ2h0PSIxOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTIgMTdWNkw0LjUgMiA3IDZWMTciIGZpbGw9IiMzOTg2N2QiLz48L3BhdHRlcm4+CjxwYXR0ZXJuIGlkPSJsaW5lcyIgd2lkdGg9IjYiIGhlaWdodD0iMTAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZGViNTc5Ii8+PC9wYXR0ZXJuPgo8ZyBpZD0ic3BpcmUiPjxwYXRoIGQ9Ik0tNyAwdi0zMmgydi02bDUtMTkgNSAxOXY2aDJWMCIgZmlsbD0iIzY0YWFhMCIvPjxwYXRoIGQ9Ik0wLTU2di03TS04LTMxSDgiIHN0cm9rZT0iIzY0YWFhMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTQiIHk9Ii0yNyIgd2lkdGg9IjgiIGhlaWdodD0iMjQiIGZpbGw9InVybCgjd2luZG93KSIvPjwvZz4KPGcgaWQ9ImFyY2giPjxwYXRoIGQ9Ik0wIDBoMTI4djYwaC03QzExOSAxIDkgMSA3IDYwSDAiIGZpbGw9IiMyMzc2NmUiLz48cGF0aCBkPSJNNSA1OEMxMC01IDExOC01IDEyMyA1OCIgc3Ryb2tlPSIjMTU1ODU5IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNLTUgNEg1VjU0SC01eiIgZmlsbD0iIzEzNGM0ZSIvPjxwYXRoIGQ9Ik0tNCAxMkg0VjQ0SC00eiIgZmlsbD0iIzQzOTE4OSIvPjwvZz4KPGcgaWQ9ImxpZ2h0Ij48cGF0aCBkPSJNMCAwVi00NyIgc3Ryb2tlPSIjMTA1MDRmIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBmaWxsPSIjMTA1MDRmIiBkPSJNLTQgMGwzLTIxaDJMNCAwTS00LTQ2bC0zLTEzIDctNiA3IDYtMyAxM3oiLz48cGF0aCBkPSJNLTQtNThoOGwtMiA5aC00eiIgZmlsbD0iI2ZmZGE4NiIvPjwvZz4KPGcgaWQ9IndoZWVsIj48Y2lyY2xlIHI9IjkiIGZpbGw9IiMxNTNjNDQiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNlMmU5ZGMiLz48L2c+CjxnIGlkPSJidXN3aW4iIGZpbGw9IiMxZDQ3NTAiPjxyZWN0IHdpZHRoPSIxNSIgaGVpZ2h0PSIxMiIgcng9IjIiLz48cGF0aCBkPSJNMyAyaDlMMyA4eiIgZmlsbD0iIzc2YWVhYyIvPjwvZz4KPC9kZWZzPgo8ZyBtYXNrPSJ1cmwoI20pIj4KPGNpcmNsZSBjeD0iMzg2IiBjeT0iMTQ2IiByPSIxMTEiIGZpbGw9IiNmZmRiOGUiLz4KPHBhdGggZD0iTTEwNSA5M3E4LTE1IDI3LTEyYzktMzEgNTUtMzQgNjMgMXExOC04IDMxIDExek00MDcgNjVxNy0xNCAyNC0xMWMxNS0yNiA0NS0yMiA1NCAwcTEzLTYgMjggMTF6TTI1MyAxMzBxOC0xNSAyNS0xMWM0LTIzIDQ0LTI3IDU0IDJxMTMtNiAyNSA5eiIgZmlsbD0iI2ZmZmRmMiIvPgo8cGF0aCBkPSJNMjMwIDY0cTgtMyAxNCA1IDItOSAxMi0xMG0tMzggMTdxNi0yIDEwIDMgMi02IDctN20yOTIgMjBxNy0yIDExIDQgMi04IDktOU0yODUgMzdxNiAwIDkgNSAzLTYgOS03IiBzdHJva2U9IiMzMjc1NzIiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTAgMjI1di00Nmg2NHYtMTZoMjF2LTE3aDl2LTE4aDN2MThoMTB2MzRoNDF2LTIzaDMwdjE2aDMxdjIzaDYydi0zNmgzMXYtOWg2MnYyMGg0NXYtMzZoMjR2LTE2aDE4djM0aDMxdi0zMWgyMHY0NWgyNHYtNDFoNzR2MTAweiIgZmlsbD0iI2FjZDljYSIvPgo8ZyBmaWxsPSIjNjhhZmE0Ij48cGF0aCBkPSJNNzUgMjI0di0zOGg3NHYtMTVoNTN2MTJoMzZ2LTI0aDk4djE5aDMxdi0zN2g0M3YzMWg1NXYtMjRoOTV2NzZ6Ii8+PHBhdGggZmlsbD0idXJsKCN3aW5kb3cpIiBkPSJNODEgMTg5aDI5NnYzNUg4MXptMTY0LTI3aDg4djI2aC04OHptMTI2LTE5aDM2djQxaC0zNnptMTAxIDdoODB2NDloLTgweiIvPjwvZz4KPHVzZSBocmVmPSIjc3BpcmUiIHg9IjE1MCIgeT0iMTg3Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjIwNCIgeT0iMTkxIi8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjI0MSIgeT0iMTY3Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjMzNCIgeT0iMTY3Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjM2OSIgeT0iMTQ4Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjQwOSIgeT0iMTQ4Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjUxNSIgeT0iMTU5Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwNSAwKSI+CjxwYXRoIGQ9Ik00IDIyM1YxMDZoNDV2MTE3IiBmaWxsPSIjZjZkMDkwIi8+PHBhdGggZD0iTTQ5IDIyM1YxMDVsMTgtM3YxMjEiIGZpbGw9IiNiMTdhNDciLz48cGF0aCBkPSJNOSAyMTl2LTk5aDM1djk5IiBmaWxsPSJ1cmwoI2xpbmVzKSIvPjxwYXRoIGQ9Ik01NCAyMTl2LTk4bTctMXY5OSIgc3Ryb2tlPSIjODM1OTM5IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTMgNzdoNDZ2MzlIM3oiIGZpbGw9IiNlZmI3NjUiLz48cGF0aCBkPSJNNDkgNzdsMTkgM3YzM2wtMTkgM3oiIGZpbGw9IiNjMjhkNDkiLz4KPGcgc3Ryb2tlPSIjMTg1MzU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNmZmZhZTIiPjxjaXJjbGUgY3g9IjI2IiBjeT0iOTYiIHI9IjE2Ii8+PGVsbGlwc2UgY3g9IjU4IiBjeT0iOTYiIHJ4PSI2IiByeT0iMTMiLz48L2c+CjxjaXJjbGUgY3g9IjI2IiBjeT0iOTYiIHI9IjEyLjUiIHN0cm9rZT0iI2I2ODUzYyIgc3Ryb2tlLWRhc2hhcnJheT0iMS41IDUuMDQiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMjYgODV2MTFsOCA0TTU4IDg3djEwbC0zIDIiIHN0cm9rZT0iIzE2M2U0MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBmaWxsPSIjMTg1MzU2IiBkPSJNMCA3M2g1MXY2SDB6bTAgNDJoNTJ2NUgwek0yIDczbDE1LTE5aDIzbDExIDE5TTE1IDQ0bDE1LTMxIDEyIDMxeiIvPjxwYXRoIGZpbGw9IiMxMTNlNDIiIGQ9Ik01MSA3M2wtMTEtMTloMTFsMTkgMjJ2NWwtMTktMnptMCA0MiAxOS00djVsLTE5IDR6TTMwIDEzbDIyIDMySDQxeiIvPjxwYXRoIGQ9Ik0zMCAxOFYzIiBzdHJva2U9IiMxODUzNTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiA0M2gzM3YxMkgxNnoiIGZpbGw9IiNmMGI2NjgiLz48cGF0aCBkPSJNMTkgNDR2OW02LTl2OW02LTl2OW02LTl2OW03LTl2OSIgc3Ryb2tlPSIjMjg1NTU5IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMSA3M2wzLTE4IDMgMThtMzggMCAzLTE4IDMgMThtMTAgMSAzLTE0IDMgMTYiIGZpbGw9IiMyNDU0NTMiLz4KPC9nPgo8cGF0aCBkPSJNMCAyMzBxNy02NCA0OS00MmMtNS01OCA1Ni02MiA1Ny0xNXEyNy0yMCA0MSAyMWMyMC0yMSA1NyAxIDU5IDM2eiIgZmlsbD0iIzU0OWQ4NyIvPgo8cGF0aCBkPSJNNDk2IDIyN3EtNS0zNCAyOC0zOWMtOS00MiAyNi02MSA0Ny00MHE4LTQwIDQxLTQydjEyMHoiIGZpbGw9IiMzMzg5NzAiLz4KPHBhdGggZD0iTTU0OCAyMjRjLTUtMzMgMTUtNDcgMzEtNDJxMi0yNSAyNC0yNXY2N3oiIGZpbGw9IiMxYTY5NWQiLz4KPHBhdGggZD0iTTAgMjU0aDYwMHY0NkgweiIgZmlsbD0iIzkyY2ZjMSIvPgo8cGF0aCBkPSJNMCAyNzJoNjAwTTkzIDI5MGgxMzBtNjgtMTBoNTNtMzUgMTNoODNtMzMtMTRoNzgiIHN0cm9rZT0iI2Q2ZWVlMiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDIyNSkiPjx1c2UgaHJlZj0iI2FyY2giLz48dXNlIGhyZWY9IiNhcmNoIiB4PSIxMjgiLz48dXNlIGhyZWY9IiNhcmNoIiB4PSIyNTYiLz48dXNlIGhyZWY9IiNhcmNoIiB4PSIzODQiLz48dXNlIGhyZWY9IiNhcmNoIiB4PSI1MTIiLz48L2c+CjxwYXRoIGQ9Ik0wIDIyNUg2MDAiIHN0cm9rZT0iIzE1M2Y0NCIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBhdGggZD0iTTAgMjE4SDYwMCIgc3Ryb2tlPSIjNjA5Yjg2IiBzdHJva2Utd2lkdGg9IjYiLz4KPHVzZSBocmVmPSIjbGlnaHQiIHg9IjE1NyIgeT0iMjE4Ii8+PHVzZSBocmVmPSIjbGlnaHQiIHg9IjM2MyIgeT0iMjE4Ii8+PHVzZSBocmVmPSIjbGlnaHQiIHg9IjU1NSIgeT0iMjE4Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOCAxNjApIj4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1NSIgZmlsbD0iI2VkNTczYiIgcng9IjEwIi8+PHBhdGggZD0iTTAgMjloMTE5djIzSDB6IiBmaWxsPSIjZDY0MTJlIi8+CjxwYXRoIGQ9Ik0wIDI2aDExOSIgc3Ryb2tlPSIjZmZjZTdjIiBzdHJva2Utd2lkdGg9IjMiLz4KPHVzZSBocmVmPSIjYnVzd2luIiB4PSI3IiB5PSI3Ii8+PHVzZSBocmVmPSIjYnVzd2luIiB4PSIyNiIgeT0iNyIvPjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iNDUiIHk9IjciLz48dXNlIGhyZWY9IiNidXN3aW4iIHg9IjY0IiB5PSI3Ii8+PHVzZSBocmVmPSIjYnVzd2luIiB4PSI4MyIgeT0iNyIvPjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iMTAxIiB5PSI3Ii8+Cjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iNyIgeT0iMzIiLz48dXNlIGhyZWY9IiNidXN3aW4iIHg9IjI2IiB5PSIzMiIvPjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iNDUiIHk9IjMyIi8+PHVzZSBocmVmPSIjYnVzd2luIiB4PSI2NCIgeT0iMzIiLz48cmVjdCB4PSI4NCIgeT0iMzEiIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMSIgcng9IjEiIGZpbGw9IiMxNTNmNDQiLz48dXNlIGhyZWY9IiNidXN3aW4iIHg9IjEwMiIgeT0iMzIiLz48cGF0aCBkPSJNMTE1IDQ3aDV2NGgtNXoiIGZpbGw9IiNmZmYyYjgiLz48dXNlIGhyZWY9IiN3aGVlbCIgeD0iMjIiIHk9IjUxIi8+PHVzZSBocmVmPSIjd2hlZWwiIHg9IjEwMiIgeT0iNTEiLz4KPC9nPgo8cGF0aCBkPSJNMTEzIDI4NWg5NG0yMCA5aDU3bTE1My05aDU2bTQzIDloMzkiIHN0cm9rZT0iIzRlYTM5NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9nPjwvc3ZnPgo="}),(0,n.jsxs)("div",{className:"heroText",children:[(0,n.jsxs)("div",{className:"eyebrow",children:[(0,n.jsx)(uu,{}),Sa<0?"\u8BFE\u7A0B\u56DE\u987E":"\u7B2C "+String(vt+1).padStart(2,"0")+" \u5173",(0,n.jsx)("i",{}),At[Qe(vt)]]}),(0,n.jsx)("h2",{children:mr.name}),(0,n.jsx)("div",{className:"eng",children:mr.title}),(0,n.jsxs)("div",{className:"meta",children:[(0,n.jsx)(ou,{}),"\u7EA6 ",Ap," \u5206\u949F",(0,n.jsx)("i",{}),(0,n.jsx)(ll,{}),"5 \u9053\u9898"]}),(0,n.jsxs)("button",{className:"primary",onClick:()=>nd(vt),children:[(0,n.jsx)(sl,{fill:"currentColor"}),Sa<0?"\u91CD\u65B0\u7EC3\u4E60":id.length?"\u7EE7\u7EED\u5B66\u4E60":"\u5F00\u59CB\u5B66\u4E60"]})]})]}),(0,n.jsxs)("div",{className:"cols",children:[kp,Lr]})]}),e===1&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("h2",{children:"\u8BFE\u7A0B\u8FDB\u5EA6"}),(0,n.jsxs)("b",{children:[ir," / ",G.length," \u5173"]})]}),(0,n.jsx)("progress",{value:bo,max:Mt.length}),(0,n.jsxs)("small",{children:["\u5DF2\u7B54\u5BF9 ",bo," / ",Mt.length," \u9898 \xB7 \u5404\u5173\u53EF\u81EA\u7531\u9009\u62E9"]})]}),(0,n.jsx)("div",{className:"filters",children:["\u5168\u90E8",...At].map((I,S)=>(0,n.jsx)("button",{onClick:()=>Ne(S-1),className:q===S-1?"active":"",children:I},I))}),At.map((I,S)=>(q===-1||q===S)&&(0,n.jsxs)("section",{className:"panel",children:[(0,n.jsxs)("div",{className:"row heading",children:[(0,n.jsxs)("h2",{children:[I," ",(0,n.jsxs)("small",{children:[G.filter((R,X)=>Qe(X)===S).length," \u5173"]})]}),(0,n.jsx)("button",{className:"text",onClick:()=>ja(rd(S),I+"\u81EA\u6D4B"),children:"\u968F\u673A\u81EA\u6D4B"})]}),G.map((R,X)=>Qe(X)===S&&pr(X))]},I))]}),Lr]}),e===2&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("div",{className:"stack",children:[Dp,(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u4E13\u9879\u9009\u62E9\u9898"}),(0,n.jsx)("div",{className:"filters",children:At.map((I,S)=>(0,n.jsx)("button",{className:"active",onClick:()=>ja(rd(S),I),children:I},I))})]})]}),(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u7EFC\u5408\u7EC3\u4E60"}),(0,n.jsx)("p",{children:"\u4F18\u5148\u4ECE 5 \u4E2A\u4E0D\u540C\u5173\u5361\u5404\u62BD\u4E00\u9053\u65B0\u9898\uFF0C\u7B54\u9519\u7684\u9898\u5728\u672C\u8F6E\u672B\u5C3E\u91CD\u7EC3\u3002"}),(0,n.jsxs)("button",{className:"primary full",onClick:()=>ja(rd(),"\u7EFC\u5408\u7EC3\u4E60"),children:[(0,n.jsx)(pu,{}),"\u5F00\u59CB\u7EC3\u4E60"]})]}),gr]})]}),e===3&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsxs)("h2",{children:["\u5F85\u590D\u4E60 \xB7 ",wt.length]}),!!wt.length&&(0,n.jsx)("button",{className:"soft",onClick:()=>ja(wt.slice(0,10),"\u5230\u671F\u590D\u4E60"),children:"\u5F00\u59CB\u590D\u4E60"})]}),!wt.length&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("p",{children:"\u76EE\u524D\u6CA1\u6709\u5230\u671F\u9898\u76EE\u3002\u7B54\u9519\u7684\u9898\u4F1A\u5728\u672C\u8F6E\u672B\u5C3E\u518D\u6B21\u51FA\u73B0\uFF0C\u7B54\u5BF9\u540E\u9694\u5929\u518D\u7EC3\u3002"}),(0,n.jsx)("button",{className:"soft",onClick:()=>bt(1),children:"\u67E5\u770B\u8BFE\u7A0B"})]}),wt.map(I=>(0,n.jsxs)("button",{className:"record",onClick:()=>ja([I],"\u5355\u9898\u590D\u4E60"),children:[(0,n.jsxs)("small",{children:[G[ia[I].u].name," \xB7 ",Be[I].ok?"\u5230\u671F\u590D\u4E60":"\u5F85\u8BA2\u6B63"]}),ia[I].en]},I))]}),(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u9519\u9898\u672C"}),(0,n.jsxs)("p",{children:["\u5171\u9519\u8FC7 ",To.length," \u9898\uFF0C\u5176\u4E2D ",To.filter(I=>Be[I].ok).length," \u9898\u5DF2\u8BA2\u6B63\u3002\u8FDE\u7EED\u7B54\u5BF9\u540E\uFF0C\u4F9D\u6B21\u95F4\u9694 1\u30013\u30017\u300115\u300130 \u5929\u590D\u4E60\u3002"]}),(0,n.jsx)("button",{disabled:!To.length,className:"soft",onClick:()=>ja(To,"\u5386\u53F2\u9519\u9898"),children:"\u91CD\u7EC3\u5386\u53F2\u9519\u9898"})]}),md]})]}),e===4&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u5B66\u4E60\u8BB0\u5F55"}),(0,n.jsxs)("p",{children:["\u5B66\u4E60 ",$l.size," \u5929 \xB7 \u901A\u8FC7 ",ir," \u5173 \xB7 \u7B54\u5BF9 ",bo," \u9053\u4E0D\u540C\u7684\u9898"]}),(0,n.jsx)("progress",{value:bo,max:Mt.length}),(0,n.jsx)("p",{children:"\u8BB0\u5F55\u548C\u8349\u7A3F\u4EC5\u4FDD\u5B58\u5728\u5F53\u524D\u6D4F\u89C8\u5668\u3002"}),(0,n.jsxs)("button",{className:"soft",onClick:()=>wp("English204-"+h+".json",JSON.stringify({log:t,units:G,essays:Bo},null,2),"application/json"),children:[(0,n.jsx)(iu,{}),"\u5BFC\u51FA\u8BB0\u5F55\u548C\u9898\u5E93"]})]}),(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u6700\u8FD1\u7EC3\u4E60"}),!t.length&&(0,n.jsx)("p",{children:"\u63D0\u4EA4\u7B54\u6848\u540E\u53EF\u5728\u8FD9\u91CC\u67E5\u770B\u8BB0\u5F55\u3002"}),t.slice(-30).reverse().map(I=>{let S=ia[I.q];return(0,n.jsxs)("details",{className:"record",children:[(0,n.jsxs)("summary",{children:[(0,n.jsxs)("small",{children:[I.day," \xB7 ",S?I.ok?"\u7B54\u5BF9":"\u7B54\u9519":I.ok?"\u81EA\u8BC4\u901A\u8FC7":"\u5F85\u4FEE\u6539"]}),S?S.en:I.mode]}),(0,n.jsx)("p",{className:"pre",children:I.answer}),S?(0,n.jsxs)(n.Fragment,{children:[G[S.u].passage&&(0,n.jsx)("p",{className:"passage",children:G[S.u].passage}),(0,n.jsx)(bd,{id:S.id,selected:I.answer}),(0,n.jsx)("button",{className:"soft",onClick:()=>ja([S.id],"\u5355\u9898\u7EC3\u4E60"),children:"\u91CD\u7EC3"})]}):(0,n.jsx)("button",{className:"soft",onClick:()=>cd(+I.q.slice(1)),children:"\u6253\u5F00\u6700\u65B0\u7A3F"})]},I.id)})]})]}),(0,n.jsxs)("div",{className:"stack",children:[md,(0,n.jsx)(cI,{}),gr]})]})]})]})}(0,Tp.createRoot)(document.getElementById("root")).render((0,n.jsx)(bp,{}));})();
+`),"text/calendar")}return(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("h3",{children:[(0,n.jsx)(au,{}),"\u6BCF\u65E5\u63D0\u9192"]}),(0,n.jsx)("p",{children:"\u9009\u62E9\u5F53\u5730\u65F6\u95F4\uFF0C\u4E0B\u8F7D\u5E76\u5BFC\u5165\u7CFB\u7EDF\u65E5\u5386\uFF0C\u5373\u53EF\u6BCF\u5929\u63D0\u9192\u3002"}),(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("input",{"aria-label":"\u6BCF\u65E5\u65F6\u95F4",type:"time",value:e,onChange:l=>a(l.target.value)}),(0,n.jsx)("button",{className:"soft",onClick:t,disabled:!e,children:"\u4E0B\u8F7D\u65E5\u5386"})]})]})}var Wt=(e=new Date)=>[e.getFullYear(),String(e.getMonth()+1).padStart(2,"0"),String(e.getDate()).padStart(2,"0")].join("-");function dr(){try{return JSON.parse(localStorage.getItem(vp)||"[]")}catch{return[]}}function hI(e,a){return Array.from(new globalThis.Map([...e,...a].map(t=>[t.id,t])).values()).sort((t,l)=>t.t-l.t)}
+// Answer keys stay unchanged so existing attempts and repeat sessions still match.
+const focus = {
+ "u0q0": "address",
+ "u0q1": "question",
+ "u0q2": "support",
+ "u0q3": "in light of",
+ "u0q4": "charge",
+ "u1q0": "accounts for",
+ "u1q1": "account for",
+ "u1q2": "call for",
+ "u1q3": "take … for granted",
+ "u1q4": "ruled out",
+ "u20q0": "stemmed from",
+ "u20q1": "led to",
+ "u20q3": "prevented",
+ "u20q4": "aggravated",
+ "u21q0": "suggests",
+ "u21q1": "confirmed",
+ "u21q3": "undermines",
+ "u21q4": "assumes",
+ "u22q0": "replace",
+ "u22q1": "phase out",
+ "u22q3": "resume",
+ "u22q4": "revise",
+ "u23q0": "disclose",
+ "u23q1": "verify",
+ "u23q3": "contradicted",
+ "u23q4": "combines",
+ "u24q0": "revenue",
+ "u24q1": "profit",
+ "u24q3": "subsidy",
+ "u24q4": "refund",
+ "u25q0": "peaked",
+ "u25q1": "fluctuated",
+ "u25q3": "plunged",
+ "u25q4": "improved",
+ "u26q0": "allocated",
+ "u26q1": "depleted",
+ "u26q3": "restricted",
+ "u26q4": "pooled",
+ "u27q0": "proposed",
+ "u27q1": "approved",
+ "u27q3": "suspended",
+ "u27q4": "repealed",
+ "u28q0": "preferred",
+ "u28q1": "hesitated",
+ "u28q3": "turn to",
+ "u28q4": "adapted",
+ "u29q0": "Despite",
+ "u29q1": "Nevertheless",
+ "u29q3": "Moreover",
+ "u29q4": "Consequently",
+ "u30q0": "up to",
+ "u30q1": "at least",
+ "u30q3": "Just over half of",
+ "u30q4": "Hardly",
+ "u31q0": "conduct",
+ "u31q1": "bear",
+ "u31q3": "cover",
+ "u31q4": "trigger",
+ "u32q0": "who identified",
+ "u32q2": "where",
+ "u32q3": "whose",
+ "u32q4": "which surprised",
+ "u33q0": "Whether it will work",
+ "u33q2": "that time is limited",
+ "u33q3": "that the lab had closed",
+ "u33q4": "why",
+ "u34q0": "Seen",
+ "u34q2": "To reduce",
+ "u34q3": "delaying",
+ "u34q4": "Having finished",
+ "u35q0": "Rarely have I seen",
+ "u35q2": "Under no circumstances should",
+ "u35q3": "Had I been given",
+ "u35q4": "So tired were we",
+ "u36q0": "Not every",
+ "u36q2": "nothing more than",
+ "u36q3": "cannot afford to",
+ "u36q4": "exempt from",
+ "u37q0": "provided that",
+ "u37q2": "in case",
+ "u37q3": "Except for",
+ "u37q4": "Even if",
+ "u38q0": "according to its director",
+ "u38q2": "to our surprise",
+ "u38q3": "namely",
+ "u38q4": "at least for now",
+ "u39q0": "twice as long as",
+ "u39q2": "roughly equal",
+ "u39q3": "Compared with",
+ "u39q4": "the more confident",
+ "u40q0": "had already left",
+ "u40q2": "was testing",
+ "u40q3": "used to",
+ "u40q4": "will have completed",
+ "u41q0": "must have rained",
+ "u41q2": "cannot have attended",
+ "u41q3": "should have checked",
+ "u41q4": "need not have bought",
+ "u42q0": "claimed",
+ "u42q2": "denied",
+ "u42q3": "questioned",
+ "u42q4": "recommended",
+ "u43q0": "rejected by",
+ "u43q2": "praised for",
+ "u43q3": "cut off by",
+ "u43q4": "put off until",
+ "u44q0": "raised",
+ "u44q1": "reached",
+ "u44q3": "sheds light on",
+ "u44q4": "placed",
+ "u45q0": "Construction of",
+ "u45q1": "decline in",
+ "u45q3": "introduction of",
+ "u45q4": "reopening of",
+ "u46q0": "not until Friday",
+ "u46q1": "Hardly",
+ "u46q3": "well before",
+ "u46q4": "Meanwhile",
+ "u47q0": "largely",
+ "u47q1": "partially",
+ "u47q3": "barely",
+ "u47q4": "exclusively",
+ "u48q0": "came to light",
+ "u48q1": "made a difference",
+ "u48q3": "took place",
+ "u48q4": "seriously",
+ "u49q0": "which explains why",
+ "u49q1": "which meant",
+ "u49q3": "as long as",
+ "u49q4": "in the sense that",
+ "u50q0": "Could you please",
+ "u50q2": "if you could",
+ "u50q3": "whether",
+ "u50q4": "in advance for",
+ "u51q0": "report",
+ "u51q2": "attached",
+ "u51q3": "replacement",
+ "u51q4": "resolve",
+ "u52q0": "appreciate",
+ "u52q2": "Thanks to",
+ "u52q3": "return",
+ "u52q4": "pass on",
+ "u53q0": "open to",
+ "u53q2": "take place",
+ "u53q3": "in order of",
+ "u53q4": "contact",
+ "u54q0": "opening",
+ "u54q2": "consider",
+ "u54q3": "enable",
+ "u54q4": "because of",
+ "u55q1": "by",
+ "u55q2": "to",
+ "u55q3": "a peak",
+ "u55q4": "remained stable",
+ "u56q1": "exceeded",
+ "u56q2": "trailed",
+ "u56q3": "accounted for",
+ "u56q4": "ranked third",
+ "u57q1": "show",
+ "u57q2": "cannot prove",
+ "u57q3": "possible",
+ "u57q4": "needed",
+ "u58q1": "proportion",
+ "u58q2": "percentage points",
+ "u58q3": "relative",
+ "u58q4": "nearly half of",
+ "u59q1": "invest in",
+ "u59q2": "covered",
+ "u59q3": "unclear",
+ "u59q4": "explore"
+}
+const choices = {
+ "u0q0": {
+  "应对": "deal with",
+  "写上地址": "write a destination on",
+  "发表演说": "give a speech to",
+  "寄出": "send by mail"
+ },
+ "u0q1": {
+  "质疑": "doubt",
+  "回答": "answer",
+  "询问时间": "ask about the time of",
+  "提出请求": "make a request for"
+ },
+ "u0q2": {
+  "承受": "bear",
+  "赞成": "agree with",
+  "资助": "provide funds for",
+  "证明": "prove"
+ },
+ "u0q3": {
+  "考虑到": "in view of",
+  "照亮": "by shining light on",
+  "尽管": "in spite of",
+  "以免": "for fear of"
+ },
+ "u0q4": {
+  "一次充电": "a full supply of battery power",
+  "一项指控": "a formal accusation",
+  "一笔收费": "a fee",
+  "一项职责": "a duty"
+ },
+ "u1q0": {
+  "占": "makes up",
+  "导致": "causes",
+  "核算错误": "miscalculates",
+  "说明原因": "explains"
+ },
+ "u1q1": {
+  "解释": "explain",
+  "占比": "make up a proportion of",
+  "记账": "record in a ledger",
+  "支付": "pay for"
+ },
+ "u1q2": {
+  "需要": "require",
+  "打电话给": "telephone",
+  "领取": "collect",
+  "取消": "cancel"
+ },
+ "u1q3": {
+  "认为理所当然": "assume it is guaranteed",
+  "愿意付费": "are willing to pay for it",
+  "完全不信任": "completely distrust it",
+  "准备放弃": "are ready to give it up"
+ },
+ "u1q4": {
+  "已排除这种可能": "It has dismissed the possibility.",
+  "已批准": "It has approved the idea.",
+  "正在讨论": "It is considering the idea.",
+  "已实施": "It has put the change into effect."
+ },
+ "u20q0": {
+  "源于": "was caused by",
+  "导致": "resulted in",
+  "抵消": "made up for",
+  "避免了": "stopped"
+ },
+ "u20q3": {
+  "避免了": "stopped",
+  "加剧": "made worse",
+  "源于": "was caused by",
+  "导致": "resulted in"
+ },
+ "u21q0": {
+  "提示": "points to the possibility",
+  "证实": "verified",
+  "排除可能": "makes impossible",
+  "削弱": "weakens"
+ },
+ "u21q3": {
+  "削弱": "weakens",
+  "假定": "takes as given",
+  "提示": "points to the possibility",
+  "证实": "verified"
+ },
+ "u22q0": {
+  "替换": "substitute something new for",
+  "逐步淘汰": "gradually discontinue",
+  "保留": "keep",
+  "恢复": "restart"
+ },
+ "u22q3": {
+  "恢复": "restart",
+  "修改": "amend",
+  "替换": "substitute something new for",
+  "逐步淘汰": "gradually discontinue"
+ },
+ "u23q0": {
+  "披露": "make public",
+  "核实": "check the accuracy of",
+  "引用并注明": "give a reference to",
+  "相互矛盾": "conflicted with"
+ },
+ "u23q3": {
+  "相互矛盾": "conflicted with",
+  "汇集": "brings together",
+  "披露": "make public",
+  "核实": "check the accuracy of"
+ },
+ "u24q0": {
+  "营业收入": "income from sales",
+  "利润": "net gain",
+  "服务费": "service charge",
+  "补贴": "financial support"
+ },
+ "u24q3": {
+  "补贴": "financial support",
+  "退款": "repayment to a buyer",
+  "营业收入": "income from sales",
+  "利润": "net gain"
+ },
+ "u25q0": {
+  "达到峰值": "reached its highest point",
+  "波动": "moved up and down",
+  "趋于平稳": "stopped rising and became stable",
+  "骤降": "fell sharply"
+ },
+ "u25q3": {
+  "骤降": "fell sharply",
+  "提高": "got better",
+  "达到峰值": "reached its highest point",
+  "波动": "moved up and down"
+ },
+ "u26q0": {
+  "分配": "assigned for a purpose",
+  "大量消耗": "used up much of",
+  "扩大": "increased",
+  "限制": "limited"
+ },
+ "u26q3": {
+  "限制": "limited",
+  "集中共用": "combined for joint use",
+  "分配": "assigned for a purpose",
+  "大量消耗": "used up much of"
+ },
+ "u27q0": {
+  "提议": "put forward",
+  "批准": "formally accepted",
+  "强制执行": "made people follow",
+  "暂停实施": "temporarily stopped applying"
+ },
+ "u27q3": {
+  "暂停实施": "temporarily stopped applying",
+  "废止": "formally abolished",
+  "提议": "put forward",
+  "批准": "formally accepted"
+ },
+ "u28q0": {
+  "更喜欢": "liked better",
+  "犹豫": "paused in uncertainty",
+  "高估": "judge too highly",
+  "求助于": "seek help from"
+ },
+ "u28q3": {
+  "求助于": "seek help from",
+  "适应": "adjusted",
+  "更喜欢": "liked better",
+  "犹豫": "paused in uncertainty"
+ },
+ "u29q0": {
+  "尽管": "In spite of",
+  "尽管如此": "Even so",
+  "然而": "while in contrast",
+  "此外": "In addition"
+ },
+ "u29q3": {
+  "此外": "In addition",
+  "因此": "As a result",
+  "尽管": "In spite of",
+  "尽管如此": "Even so"
+ },
+ "u30q0": {
+  "最多": "at most",
+  "至少": "no fewer than",
+  "大约": "approximately",
+  "略多于一半": "Slightly more than half of"
+ },
+ "u30q3": {
+  "略多于一半": "Slightly more than half of",
+  "几乎没有": "Scarcely",
+  "最多": "at most",
+  "至少": "no fewer than"
+ },
+ "u31q0": {
+  "开展": "carry out",
+  "承担": "pay for",
+  "支持": "justify",
+  "涵盖": "deal with"
+ },
+ "u31q3": {
+  "涵盖": "deal with",
+  "触发": "set off",
+  "开展": "carry out",
+  "承担": "pay for"
+ },
+ "u32q2": {
+  "在那个地方": "in which",
+  "其作品为你熟知的": "belonging to the writer",
+  "这件事令大家意外": "and that decision amazed",
+  "发现故障的": "the people who found"
+ },
+ "u32q4": {
+  "这件事令大家意外": "and that decision amazed",
+  "发现故障的": "the people who found",
+  "你引用的": "the one you referred to",
+  "在那个地方": "in which"
+ },
+ "u33q2": {
+  "时间有限": "a shortage of time",
+  "实验室关闭的消息": "of the lab’s closure",
+  "为何": "for what reason",
+  "能否奏效": "The question of its success"
+ },
+ "u33q4": {
+  "为何": "for what reason",
+  "能否奏效": "The question of its success",
+  "延误的原因": "the reason for",
+  "时间有限": "a shortage of time"
+ },
+ "u34q2": {
+  "为了减少": "In order to cut",
+  "因而耽搁了": "and consequently slowed",
+  "完成测试之后": "After completing",
+  "从远处看去": "When viewed"
+ },
+ "u34q4": {
+  "完成测试之后": "After completing",
+  "从远处看去": "When viewed",
+  "听到声音后": "When she heard",
+  "为了减少": "In order to cut"
+ },
+ "u35q2": {
+  "任何情况下都不应": "In no situation should",
+  "假如当时得到": "If I had received",
+  "我们如此疲惫": "We were so exhausted",
+  "我很少见到": "I have seldom seen"
+ },
+ "u35q4": {
+  "我们如此疲惫": "We were so exhausted",
+  "我很少见到": "I have seldom seen",
+  "直到那时他才意识到": "He did not recognize until that moment",
+  "任何情况下都不应": "In no situation should"
+ },
+ "u36q2": {
+  "仅仅是": "merely",
+  "不能冒险去": "must not risk trying to",
+  "可以免于遵守": "free of the obligation to follow",
+  "并非每个": "Not all students passed"
+ },
+ "u36q4": {
+  "可以免于遵守": "free of the obligation to follow",
+  "并非每个": "Not all students passed",
+  "绝非": "not at all",
+  "仅仅是": "merely"
+ },
+ "u37q2": {
+  "万一": "if it happens that",
+  "除去": "Apart from",
+  "即使": "Even supposing that",
+  "条件是": "on condition that"
+ },
+ "u37q4": {
+  "即使": "Even supposing that",
+  "条件是": "on condition that",
+  "除非": "if you do not",
+  "万一": "if it happens that"
+ },
+ "u38q2": {
+  "出乎我们的意料": "unexpectedly",
+  "也就是": "specifically",
+  "至少目前": "for the time being",
+  "据负责人所说": "as its director reports"
+ },
+ "u38q4": {
+  "至少目前": "for the time being",
+  "据负责人所说": "as its director reports",
+  "理论上": "in principle",
+  "出乎我们的意料": "unexpectedly"
+ },
+ "u39q2": {
+  "费用大致相同": "about the same",
+  "与旧设计相比": "Relative to",
+  "越有信心": "the surer of herself",
+  "耗时为预期两倍": "double the time"
+ },
+ "u39q4": {
+  "越有信心": "the surer of herself",
+  "耗时为预期两倍": "double the time",
+  "可靠性低得多": "much more prone to failure",
+  "费用大致相同": "about the same"
+ },
+ "u40q2": {
+  "当时正在测试": "was in the middle of testing",
+  "过去常常": "was formerly in the habit of staying",
+  "届时将已完成": "will be finished with",
+  "早已离开": "was already gone"
+ },
+ "u40q4": {
+  "届时将已完成": "will be finished with",
+  "早已离开": "was already gone",
+  "从五月起一直工作": "started working and continues",
+  "当时正在测试": "was in the middle of testing"
+ },
+ "u41q2": {
+  "不可能亲自出席": "could not possibly have joined",
+  "本应检查却没有": "ought to have reviewed",
+  "买了却没必要买": "bought unnecessary",
+  "想必下过雨": "almost certainly rained"
+ },
+ "u41q4": {
+  "买了却没必要买": "bought unnecessary",
+  "想必下过雨": "almost certainly rained",
+  "可能寄错了": "possibly went",
+  "不可能亲自出席": "could not possibly have joined"
+ },
+ "u42q2": {
+  "否认": "said it was untrue that",
+  "质疑": "expressed doubts about",
+  "建议": "advised",
+  "声称": "asserted without proof"
+ },
+ "u42q4": {
+  "建议": "advised",
+  "声称": "asserted without proof",
+  "承认": "admitted",
+  "否认": "said it was untrue that"
+ },
+ "u43q2": {
+  "因帮助儿童受到表扬": "commended because of",
+  "被暴风雨阻断联系": "isolated as a result of",
+  "被推迟到": "postponed to",
+  "被委员会否决": "turned down by"
+ },
+ "u43q4": {
+  "被推迟到": "postponed to",
+  "被委员会否决": "turned down by",
+  "由回收玻璃制成": "produced using",
+  "因帮助儿童受到表扬": "commended because of"
+ },
+ "u14q0": {
+  "会议决定延期举行。": "It was decided to hold the meeting later.",
+  "会议被决定去推迟。": "The decision about the meeting was delayed.",
+  "有人取消了会议。": "The meeting was cancelled.",
+  "会上决定提前出发。": "Those present decided to leave earlier."
+ },
+ "u14q1": {
+  "我们花了几周才弄清哪里出了问题。": "Several weeks passed before we identified the problem.",
+  "问题持续了几个星期。": "The problem persisted for several weeks.",
+  "我们看错了好几个星期。": "We misread the situation for weeks.",
+  "我们几周前就解决了问题。": "We solved the problem weeks ago."
+ },
+ "u14q2": {
+  "这条河曾把城市一分为二，如今却将居民凝聚在一起。": "The river used to separate residents but now unites them.",
+  "河流一直把居民分隔开来。": "The river has always kept residents apart.",
+  "人们合力把河分成两段。": "Residents worked together to split the river in two.",
+  "城市曾经没有河流。": "The city once had no river."
+ },
+ "u14q3": {
+  "直到那时她才意识到小镇变化有多大。": "She became aware of the scale of the changes at that point.",
+  "只有她改变了小镇。": "She alone transformed the town.",
+  "小镇到那时才开始改变。": "The town began changing only at that moment.",
+  "她很快就要搬家。": "She was about to move away."
+ },
+ "u14q4": {
+  "我们越核实，心里越没底。": "Further checks increased our doubts.",
+  "检查越少，越没把握。": "Fewer checks made us less confident.",
+  "我们不再检查了。": "We stopped checking altogether.",
+  "越查越确定。": "Further checks increased our confidence."
+ },
+ "u15q0": {
+  "方案远称不上完美。": "There is considerable room for improvement.",
+  "方案近乎完美。": "The proposal is almost flawless.",
+  "方案完全不可行。": "The proposal cannot possibly work.",
+  "方案已经完成。": "The work is already complete."
+ },
+ "u15q1": {
+  "成功未必意味着收入增加。": "An achievement may come without a raise.",
+  "成功绝不带来加薪。": "An achievement can never bring a raise.",
+  "加薪就是成功。": "A raise is the definition of achievement.",
+  "成功一定能加薪。": "Every achievement guarantees a raise."
+ },
+ "u15q2": {
+  "她当时几乎不可能预见这个结果。": "It was almost impossible for her to foresee the result.",
+  "她努力预测了结果。": "She tried hard to forecast the result.",
+  "她现在一定能预测结果。": "She can certainly forecast the result now.",
+  "她早已知道结局。": "She knew the result well in advance."
+ },
+ "u15q3": {
+  "最多可有四十人参加。": "Attendance is limited to forty.",
+  "至少四十人参加。": "At least forty will be present.",
+  "已有四十人到场。": "Forty have already arrived.",
+  "必须满四十人。": "Exactly forty must be present."
+ },
+ "u15q4": {
+  "这项变化可能帮到了一些家庭。": "Some households might have benefited.",
+  "变化一定帮助了所有家庭。": "Every household certainly benefited.",
+  "变化将帮助每户家庭。": "Every household will benefit.",
+  "变化没有帮助任何人。": "No household benefited."
+ },
+ "u44q0": {
+  "引出了": "brought up",
+  "达成": "came to",
+  "承担了": "took on",
+  "有助于阐明": "helps explain"
+ },
+ "u44q3": {
+  "有助于阐明": "helps explain",
+  "给家庭带来负担": "imposed",
+  "引出了": "brought up",
+  "达成": "came to"
+ },
+ "u45q0": {
+  "修建": "Building",
+  "销量下滑": "drop in",
+  "反对": "Resistance to",
+  "新规出台": "first use of"
+ },
+ "u45q3": {
+  "新规出台": "first use of",
+  "重新开放": "return to service of",
+  "修建": "Building",
+  "销量下滑": "drop in"
+ },
+ "u46q0": {
+  "直到周五才": "only on Friday",
+  "刚刚就": "Barely",
+  "曾经": "formerly",
+  "远早于": "long in advance of"
+ },
+ "u46q3": {
+  "远早于": "long in advance of",
+  "与此同时": "In the meantime",
+  "直到周五才": "only on Friday",
+  "刚刚就": "Barely"
+ },
+ "u47q0": {
+  "基本上": "mostly",
+  "部分地": "to some extent",
+  "完全": "completely",
+  "勉强能够": "only just"
+ },
+ "u47q3": {
+  "勉强能够": "only just",
+  "仅限于": "only",
+  "基本上": "mostly",
+  "部分地": "to some extent"
+ },
+ "u48q0": {
+  "被发现": "was discovered",
+  "产生影响": "mattered",
+  "记在心上": "considered",
+  "举行": "was held"
+ },
+ "u48q3": {
+  "举行": "was held",
+  "认真对待": "as a real concern",
+  "被发现": "was discovered",
+  "产生影响": "mattered"
+ },
+ "u49q0": {
+  "这就解释了为什么": "and this is why",
+  "这意味着": "so we ended up",
+  "更不用说": "much less",
+  "只要": "on condition that"
+ },
+ "u49q3": {
+  "只要": "on condition that",
+  "从这个意义上说": "in that",
+  "这就解释了为什么": "and this is why",
+  "这意味着": "so we ended up"
+ },
+ "u50q2": {
+  "如果您能": "if you were able to",
+  "是否": "if",
+  "预先感谢": "ahead of time for",
+  "能否请您": "Would you kindly"
+ },
+ "u50q4": {
+  "预先感谢": "ahead of time for",
+  "能否请您": "Would you kindly",
+  "咨询": "ask for information on",
+  "如果您能": "if you were able to"
+ },
+ "u51q2": {
+  "随信附上": "included",
+  "替换品": "substitute item",
+  "解决": "settle",
+  "报告": "notify you of"
+ },
+ "u51q4": {
+  "解决": "settle",
+  "报告": "notify you of",
+  "未附带": "missing",
+  "随信附上": "included"
+ },
+ "u52q2": {
+  "多亏": "With the help of",
+  "回报": "repay",
+  "转达": "convey",
+  "感谢": "am grateful for"
+ },
+ "u52q4": {
+  "转达": "convey",
+  "感谢": "am grateful for",
+  "理清": "make clearer",
+  "多亏": "With the help of"
+ },
+ "u53q2": {
+  "举行": "be held",
+  "按先后顺序": "according to the sequence of",
+  "联系": "get in touch with",
+  "面向": "available to"
+ },
+ "u53q4": {
+  "联系": "get in touch with",
+  "面向": "available to",
+  "最迟于": "by",
+  "举行": "be held"
+ },
+ "u54q2": {
+  "考虑": "think about",
+  "使能够": "allow",
+  "因为": "on account of",
+  "提前开放": "unlocking"
+ },
+ "u54q4": {
+  "因为": "on account of",
+  "提前开放": "unlocking",
+  "增设": "to install",
+  "考虑": "think about"
+ },
+ "u55q1": {
+  "减少了": "by an amount of",
+  "增至": "until it reached",
+  "峰值": "a maximum",
+  "保持稳定": "held steady"
+ },
+ "u55q3": {
+  "峰值": "a maximum",
+  "保持稳定": "held steady",
+  "从起点": "starting at",
+  "减少了": "by an amount of"
+ },
+ "u56q1": {
+  "超过": "was above",
+  "落后于": "was behind",
+  "占": "made up",
+  "排第三": "came third"
+ },
+ "u56q3": {
+  "占": "made up",
+  "排第三": "came third",
+  "是两倍": "double",
+  "超过": "was above"
+ },
+ "u57q1": {
+  "显示": "indicate",
+  "无法证明": "does not establish",
+  "可能的": "plausible",
+  "有必要": "required"
+ },
+ "u57q3": {
+  "可能的": "plausible",
+  "有必要": "required",
+  "可能解释": "could account for",
+  "显示": "indicate"
+ },
+ "u58q1": {
+  "比例": "share",
+  "个百分点": "points of absolute change",
+  "相对的": "proportional",
+  "接近一半": "just under 50% of"
+ },
+ "u58q3": {
+  "相对的": "proportional",
+  "接近一半": "just under 50% of",
+  "人数": "count",
+  "比例": "share"
+ },
+ "u59q1": {
+  "投资建设": "fund",
+  "涉及": "included",
+  "尚不清楚": "uncertain",
+  "探究": "investigate"
+ },
+ "u59q3": {
+  "尚不清楚": "uncertain",
+  "探究": "investigate",
+  "总体来看": "On the whole",
+  "投资建设": "fund"
+ }
+}
+const context = {
+ "u21q2": "With no records at all, even the best analysts can only guess. The lack of records ____ a precise estimate.",
+ "u22q2": "The review found no need for any changes. We will ____ the existing password policy exactly as it stands.",
+ "u23q2": "The quotation appears without a footnote or a reference in the bibliography. The writer failed to ____ the source in the required academic format.",
+ "u25q2": "After a decade of rapid growth, the population ____ and stayed at about two million for the next five years.",
+ "u28q2": "People often ____ how much they can finish in an hour and end up needing twice as much time.",
+ "u30q2": "The trip takes ____ an hour. It may take five minutes more or less, depending on traffic.",
+ "u31q2": "The authors draw a broad conclusion from a single case. The evidence does not ____ that conclusion.",
+ "u34q1": "____ the noise behind her, Mia turned around to see who was there.",
+ "u36q1": "Several crucial votes remain undecided, so the result is ____ certain.",
+ "u38q1": "On paper all the calculations are sound, but nobody has tried the design yet. The plan, ____, should work in practice if the assumptions hold.",
+ "u42q1": "Until today the manager blamed the supplier alone. At the meeting she finally ____ that the delay was partly her fault and apologized.",
+ "u45q2": "Local firms organized a protest and signed a petition demanding that the project be abandoned. Most of the ____ the plan came from those firms.",
+ "u47q2": "The examiner checked every detail and found no errors or omissions. Her answer was ____ correct.",
+ "u57q0": "One possible cause is the recent price cut. Lower prices ____ the rise in demand, but more evidence is needed.",
+ "u58q0": "Out of 200 people invited each year, 50 replied last year and 80 this year. The ____ of respondents rose from 50 to 80."
+}
+
+function examStem(q){
+ return context[q.id] ?? q.en.replace(/\s*\([^()]*[一-龥][^()]*\)\s*$/u,'')
+}
+
+function examQuestion(q){
+ if(q.id==='u1q4')return 'What has the firm decided about another reduction in price?'
+ if(focus[q.id])return 'Which of the following is closest in meaning to “'+focus[q.id]+'” as used here?'
+ if(/^u1[45]q/.test(q.id))return 'Which statement best conveys the meaning of the sentence?'
+ if(q.id.startsWith('u12q'))return 'Which statement best reflects this person’s opinion?'
+ if(q.id.startsWith('u13q'))return 'Which heading best fits this paragraph?'
+ return ''
+}
+function examChoice(q,value){
+ const label=choices[q.id]?.[value] ?? value
+ if(!q.en.includes('____'))return label
+ const startsSentence=/(?:^|[.!?]\s+)____/.test(examStem(q))
+ return (startsSentence?label[0].toUpperCase():label[0].toLowerCase())+label.slice(1)
+}
+function reviewPrompt(q){
+ if(q.en.includes('____')&&q.zh.includes('括号'))return examStem(q).replace('____',q.answer)
+ if(/^u1[45]q/.test(q.id))return '选出与原句意思一致的表述。'
+ return q.zh
+}
+function reviewChoice(q,value){
+ const label=examChoice(q,value)
+ if(q.id==='u14q0'&&value===q.options[1])return label+' · 有关会议的决定推迟了。'
+ return label.toLowerCase()===value.toLowerCase()?label:label+' · '+value
+}
+function bp(){let[e,a]=(0,ne.useState)(0),[t,l]=(0,ne.useState)([]),[u,o]=(0,ne.useState)("\u4EC5\u672C\u673A"),[s,d]=(0,ne.useState)(null),[i,c]=(0,ne.useState)(""),[p,L]=(0,ne.useState)(null),[h,g]=(0,ne.useState)(""),[C,w]=(0,ne.useState)(""),[A,f]=(0,ne.useState)(-1),[r,m]=(0,ne.useState)(-1),[y,b]=(0,ne.useState)(""),[B,v]=(0,ne.useState)(!1),[M,D]=(0,ne.useState)([]),[q,Ne]=(0,ne.useState)(-1),vo=(0,ne.useRef)(!1);function Ae(){g(Wt()),o("\u4EC5\u672C\u673A"),l(dr())}(0,ne.useEffect)(()=>{l(dr()),Ae();let I=setInterval(()=>{document.hidden||Ae()},6e4);return window.addEventListener("online",Ae),window.addEventListener("focus",Ae),()=>{clearInterval(I),window.removeEventListener("online",Ae),window.removeEventListener("focus",Ae)}},[]);let Be=Object.fromEntries(t.map(I=>[I.q,I])),wo=I=>G[I].rows.filter(S=>Be[S.id]?.ok).length,ir=G.filter((I,S)=>wo(S)===5).length,Sa=G.findIndex((I,S)=>wo(S)<5),vt=Sa<0?0:Sa,bo=Mt.filter(I=>Be[I.id]?.ok).length,id=t.filter(I=>ia[I.q]),wt=Object.keys(Be).filter(I=>ia[I]).filter(I=>{let S=Be[I],R=0;for(let X of t.slice().reverse())if(X.q===I){if(!X.ok)break;R++}return!S.ok||Date.now()-S.t>=[1,3,7,15,30][Math.min(R-1,4)]*864e5}).sort((I,S)=>Number(Be[I].ok)-Number(Be[S].ok)),To=[...new Set(id.filter(I=>!I.ok).map(I=>I.q))],Jl=new Set(id.filter(I=>I.day===h).map(I=>I.q)).size,$l=new Set(t.map(I=>I.day)),nr=0,Qt=new Date;for($l.has(Wt(Qt))||Qt.setDate(Qt.getDate()-1);$l.has(Wt(Qt));)nr++,Qt.setDate(Qt.getDate()-1);let Ie=s?ia[s.list[s.pos]]:void 0;function bt(I){d(null),L(null),a(I),f(-1),m(-1),Ne(-1),c(""),w(""),Co(),window.speechSynthesis?.cancel()}function nd(I){f(I),d(null),Co()}function rd(I=-1){let S=sr(Mt.filter(Q=>I<0||Qe(Q.u)===I)).sort((Q,Kt)=>(Be[Q.id]?.t||0)-(Be[Kt.id]?.t||0)),R=new Set,X=[];for(let Q of S)if(!R.has(Q.u)&&(X.push(Q.id),R.add(Q.u),X.length===5))break;return X}function ja(I,S){I.length&&(d({list:I,title:S,total:I.length,pos:0,score:0,options:sr(ia[I[0]].options)}),f(-1),c(""),L(null),w(""),Co())}function rr(I,S=!1){let R=G[I].rows,X=R.filter(Q=>!Be[Q.id]?.ok);ja((S||!X.length?R:X).map(Q=>Q.id),G[I].name)}function fd(I,S,R,X){let Q={id:crypto.randomUUID?.()??Date.now()+"-"+Math.random(),q:I,mode:S,t:Date.now(),day:Wt(),answer:R,ok:X},Kt=hI(dr(),[Q]);try{localStorage.setItem(vp,JSON.stringify(Kt))}catch{w("Unable to save. Check browser storage.");return}return l(Kt),o("\u4FDD\u5B58\u4E2D"),Ae(),Q}function fr(){if(!(!s||!Ie))if(p){let I=p.ok?s.list:s.list.concat(Ie.id),S=s.pos+1;d({...s,list:I,pos:S,score:s.score+Number(p.ok&&s.pos<s.total),options:S<I.length?sr(ia[I[S]].options):[]}),c(""),L(null),window.speechSynthesis?.cancel(),Co()}else{if(!i)return;let I=fd(Ie.id,s.pos>=s.total?"\u672C\u8F6E\u8BA2\u6B63":s.title,i,i===Ie.answer);I&&L(I)}}(0,ne.useEffect)(()=>{function I(S){if(!(S.isComposing||S.repeat||S.ctrlKey||S.altKey||S.metaKey||!Ie||!s)){if(S.key==="Enter"){if(S.target instanceof HTMLElement&&S.target.closest("[data-native]"))return;S.preventDefault(),fr()}else if(!p&&/^[1-7]$/.test(S.key)){let R=s.options[Number(S.key)-1];R&&c(R)}}}return document.addEventListener("keydown",I),()=>document.removeEventListener("keydown",I)});function cr(I){if(!window.speechSynthesis){w("\u5F53\u524D\u6D4F\u89C8\u5668\u6CA1\u6709\u82F1\u6587\u6717\u8BFB\u529F\u80FD\u3002");return}let S=new SpeechSynthesisUtterance(I);S.lang="en-US",S.rate=.92,S.onerror=R=>{R.error!=="canceled"&&R.error!=="interrupted"&&w("\u6717\u8BFB\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u8BBE\u5907\u7684\u82F1\u8BED\u8BED\u97F3\u5305\u3002")},window.speechSynthesis.cancel(),window.speechSynthesis.speak(S)}function cd(I){m(I),b(localStorage.getItem("draft"+I)??Be["w"+I]?.answer??""),v(!1),D([]),Co()}let hd=I=>(0,n.jsxs)("div",{className:"row close",children:[(0,n.jsx)("b",{children:I}),(0,n.jsx)("button",{"data-native":!0,className:"circle","aria-label":"Exit",onClick:()=>bt(e),children:(0,n.jsx)(yu,{})})]}),hr=C&&(0,n.jsx)("p",{role:"alert",className:"bad",children:C});if(r>=0){let I=Bo[r];return(0,n.jsxs)("main",{className:"slim",children:[hd(r?"Writing":"Translation"),(0,n.jsxs)("div",{className:"sheet",children:[(0,n.jsx)("h2",{lang:"en",children:I.en+(r===1||r===2?" Write about 100 words.":"")}),B&&(0,n.jsx)("p",{children:I.cn}),I.content&&(0,n.jsx)("p",{className:"passage",children:I.content}),I.chart&&(0,n.jsxs)("div",{className:"chart",children:[(0,n.jsx)("b",{children:"Main purpose of library visits"}),(0,n.jsx)("p",{children:"2019 (light green) · 2024 (dark green)"}),["Borrowing","Study","Events"].map((S,R)=>(0,n.jsxs)("div",{className:"bars",children:[S,(0,n.jsx)("div",{children:[[60,30,10][R],[40,40,20][R]].map((X,Q)=>(0,n.jsxs)("div",{style:{width:X+"%"},children:[X,"%"]},Q))})]},S))]}),(0,n.jsx)("textarea",{"aria-label":"Your answer",maxLength:3e3,placeholder:r?"Write your answer here…":"Write your Chinese translation here…",value:y,onChange:S=>{b(S.target.value),localStorage.setItem("draft"+r,S.target.value),D([]),v(!1)}}),(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("small",{children:"Local draft"}),(0,n.jsx)("b",{children:r?(y.match(/[a-zA-Z]+(?:['’-][A-Za-z]+)*/g)||[]).length+" words":y.trim().length+" characters"})]}),B?(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)("h3",{children:["\u53C2\u8003",r?"\u8303\u6587":"\u8BD1\u6587"]}),(0,n.jsx)("p",{className:"passage",children:I.sample}),(0,n.jsx)("h3",{children:"\u9010\u9879\u81EA\u8BC4"}),(0,n.jsx)("p",{children:"\u52FE\u9009\u5DF2\u505A\u5230\u7684\u9879\u76EE\u3002\u53EF\u4FEE\u6539\u539F\u7A3F\u540E\u91CD\u65B0\u5BF9\u7167\u3002"}),I.check.map((S,R)=>(0,n.jsxs)("label",{className:"check",children:[(0,n.jsx)("input",{type:"checkbox",checked:!!M[R],onChange:()=>D(I.check.map((X,Q)=>R===Q?!M[Q]:!!M[Q]))}),S]},S)),(0,n.jsxs)("button",{className:"primary full",onClick:()=>{fd("w"+r,I.title,y,M.filter(Boolean).length===3)&&(localStorage.removeItem("draft"+r),bt(4))},children:["\u4FDD\u5B58\u4F5C\u54C1\u4E0E\u81EA\u8BC4 \xB7 ",M.filter(Boolean).length," / 3"]})]}):(0,n.jsxs)("button",{className:"primary full",disabled:!y.trim(),onClick:()=>v(!0),children:"Submit answer"}),hr]})]})}if(A>=0){let I=G[A],S=wo(A);return(0,n.jsxs)("main",{className:"slim",children:[hd("\u7B2C "+(A+1)+" \u5173 \xB7 "+At[Qe(A)]),(0,n.jsxs)("section",{className:"sheet",children:[(0,n.jsx)("h1",{children:I.title}),(0,n.jsxs)("button",{className:"primary full",onClick:()=>rr(A),children:[(0,n.jsx)(sl,{fill:"currentColor"}),S===5?"\u518D\u6B21\u7EC3\u4E60":S?"\u7EE7\u7EED\u7EC3\u4E60":"\u5F00\u59CB\u7B54\u9898"," \xB7 ",S===5?5:5-S," \u9898"]}),S>0&&S<5&&(0,n.jsx)("button",{className:"text full",onClick:()=>rr(A,!0),children:"\u4ECE\u5934\u7EC3\u4E60\u5168\u90E8 5 \u9898"})]})]})}if(s){let{title:I,pos:S,total:R,list:X,score:Q,options:Kt}=s,Jt=G[Ie?.u??0];return(0,n.jsxs)("main",{className:"slim",children:[hd("English II"),Ie?(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("div",{className:"row",children:(0,n.jsx)("b",{children:S>=R?"Review · "+(X.length-S)+" left":"Question "+(S+1)+" / "+R})}),(0,n.jsx)("progress",{value:S,max:X.length}),(0,n.jsxs)("div",{className:"sheet quiz",children:[Jt.passage&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("p",{className:"passage",children:Qe(Ie.u)===2?Jt.passage.split(/(\(\d\))/).map((be,pd)=>be==="("+(Jt.rows.indexOf(Ie)+1)+")"?(0,n.jsx)("mark",{children:be},pd):be):Jt.passage})]}),(0,n.jsx)("h2",{lang:"en",children:examStem(Ie)}),examQuestion(Ie)&&(0,n.jsx)("p",{lang:"en",children:examQuestion(Ie)}),Kt.map((be,pd)=>(0,n.jsxs)("button",{"aria-pressed":be===i,disabled:!!p,className:"option "+(p?be===Ie.answer?"good":be===i?"bad":"":i===be?"chosen":""),onClick:()=>c(be),children:[(0,n.jsx)("b",{children:"ABCDEFG"[pd]}),(0,n.jsx)("span",{lang:"en",children:examChoice(Ie,be)}),p&&be===Ie.answer&&(0,n.jsx)(tl,{})]},be)),p&&(0,n.jsxs)("section",{className:"feedback "+(p.ok?"good":"bad"),role:"status",children:[(0,n.jsx)("b",{children:p.ok?"\u56DE\u7B54\u6B63\u786E":"\u672C\u8F6E\u672B\u5C3E\u518D\u7EC3\u4E00\u6B21"}),(0,n.jsx)("p",{children:reviewPrompt(Ie)}),(0,n.jsxs)("button",{"data-native":!0,className:"text",onClick:()=>cr(Jt.passage||examStem(Ie).replace("____",Ie.answer)),children:[(0,n.jsx)(dl,{}),"朗读"]}),(0,n.jsx)(bd,{id:Ie.id,selected:i}),(0,n.jsxs)("details",{"data-native":!0,children:[(0,n.jsx)("summary",{children:"考点与选项对照"}),(0,n.jsx)("p",{children:Jt.tip}),(0,n.jsx)("p",{lang:"en",children:Jt.guide}),Kt.map((val,num)=>(0,n.jsx)("p",{children:"ABCDEFG"[num]+" · "+reviewChoice(Ie,val)},val))]})]}),!p&&!i&&(0,n.jsx)("button",{className:"text full",onClick:()=>{let be=fd(Ie.id,s.title,"\u8FD8\u4E0D\u4F1A",!1);be&&(c(be.answer),L(be))},children:"Skip"}),hr,(0,n.jsx)("button",{className:"primary full",disabled:!i,onClick:fr,children:p?S===X.length-1&&p.ok?"\u5B8C\u6210\u672C\u8F6E":"\u4E0B\u4E00\u9898":"Submit answer"})]})]}):(0,n.jsxs)("section",{className:"sheet center",children:[(0,n.jsx)(va,{size:56}),(0,n.jsx)("h1",{children:"\u672C\u8F6E\u5B8C\u6210"}),(0,n.jsxs)("p",{children:["\u9996\u8F6E\u7B54\u5BF9 ",Q," / ",R," \u9898",R>Q?"\uFF0C\u9519\u9898\u5DF2\u5168\u90E8\u8BA2\u6B63\u3002":"\uFF0C\u5168\u90E8\u6B63\u786E\u3002"]}),Sa>=0&&(0,n.jsxs)("button",{className:"primary full",onClick:()=>nd(Sa),children:["\u7EE7\u7EED\u5B66\u4E60 \xB7 ",G[Sa].name]}),(0,n.jsxs)("button",{className:"text full",onClick:()=>bt(e),children:["\u8FD4\u56DE",or[e]]})]})]})}let mr=G[vt],Ap=Qe(vt)<2?5:10;function pr(I){let S=G[I],R=wo(I),X=Qe(I),Q=fI[X];return(0,n.jsxs)("button",{className:"tile "+(I===Sa?"now":""),onClick:()=>nd(I),children:[(0,n.jsx)("span",{className:"square c"+X,children:(0,n.jsx)(Q,{})}),(0,n.jsxs)("span",{className:"grow",children:[(0,n.jsxs)("b",{children:[I+1,". ",S.name,Sa===I&&(0,n.jsx)("em",{children:"\u5F53\u524D"})]}),(0,n.jsx)("small",{children:S.title})]}),R===5?(0,n.jsx)(va,{className:"green"}):(0,n.jsxs)("small",{children:[R," / 5"]}),(0,n.jsx)(Za,{size:18})]},I)}let md=(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("h2",{children:"\u4ECA\u65E5\u76EE\u6807"}),(0,n.jsx)(gu,{className:"green"})]}),(0,n.jsxs)("div",{className:"goal",children:[(0,n.jsx)("div",{className:"ring",style:{background:"conic-gradient(#0d8968 "+Math.min(Jl*20,100)+"%,#e6f1ec 0)"},children:(0,n.jsxs)("strong",{children:[Math.min(Jl*20,100),"%"]})}),(0,n.jsxs)("div",{children:[(0,n.jsxs)("strong",{children:[Jl," ",(0,n.jsx)("small",{children:"/ 5 \u9898"})]}),(0,n.jsx)("div",{children:Jl>=5?"\u76EE\u6807\u5DF2\u8FBE\u6210":"\u518D\u7EC3 "+(5-Jl)+" \u9898\u8FBE\u6807"})]})]}),(0,n.jsx)("div",{className:"week",children:Array.from({length:7},(I,S)=>{let R=new Date;return R.setDate(R.getDate()-6+S),(0,n.jsxs)("div",{children:[(0,n.jsx)("small",{children:h?"\u65E5\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D"[R.getDay()]:"\xB7"}),(0,n.jsx)("span",{className:$l.has(Wt(R))?"studied":S===6?"thisday":"",children:$l.has(Wt(R))?(0,n.jsx)(tl,{size:16}):h?R.getDate():"\xB7"})]},S)})})]}),Mp=(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u4E13\u9879\u8BAD\u7EC3"}),["\u82F1\u8BD1\u6C49","\u5E94\u7528\u6587","\u56FE\u8868\u4F5C\u6587"].map((I,S)=>{let R=[ul,ol,ha][S];return(0,n.jsxs)("button",{className:"shortcut",onClick:()=>cd([0,1,3][S]),children:[(0,n.jsx)(R,{}),I,(0,n.jsx)(Za,{size:17})]},I)})]}),kp=(0,n.jsxs)("section",{className:"panel",children:[(0,n.jsxs)("div",{className:"row heading",children:[(0,n.jsx)("h2",{children:"\u8BFE\u7A0B\u8DEF\u7EBF"}),(0,n.jsxs)("button",{className:"text",onClick:()=>bt(1),children:["\u5168\u90E8 ",G.length," \u5173",(0,n.jsx)(Za,{size:16})]})]}),G.map((I,S)=>S>=Math.min(G.length-5,vt)&&S<Math.min(G.length-5,vt)+5&&pr(S))]}),Dp=(0,n.jsxs)("section",{className:"panel",children:[(0,n.jsxs)("div",{className:"row heading",children:[(0,n.jsx)("h2",{children:"\u7FFB\u8BD1\u4E0E\u5199\u4F5C"}),(0,n.jsx)("small",{children:"\u5B9E\u5199 \xB7 \u81EA\u8BC4"})]}),Bo.map((I,S)=>(0,n.jsxs)("button",{className:"tile",onClick:()=>cd(S),children:[(0,n.jsx)("span",{className:"square c"+(S+2),children:(0,n.jsx)(Ya,{})}),(0,n.jsxs)("span",{className:"grow",children:[(0,n.jsx)("b",{children:I.title}),(0,n.jsx)("small",{children:Be["w"+S]?Be["w"+S].ok?"\u5DF2\u5B8C\u6210":"\u5EFA\u8BAE\u4FEE\u6539":S===0?"\u6574\u6BB5\u7FFB\u8BD1":S===3?"\u7EA6 150 \u8BCD":"\u7EA6 100 \u8BCD"})]}),(0,n.jsx)(Za,{})]},S))]}),gr=(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u5386\u5E74\u771F\u9898"}),(0,n.jsx)("p",{children:"\u65B0\u4E1C\u65B9\u6574\u7406\u7684\u82F1\u8BED\u4E8C\u8BD5\u9898\uFF0C\u70B9\u51FB\u5728\u65B0\u7A97\u53E3\u67E5\u770B\u3002\u7AD9\u5185\u4E3A\u539F\u521B\u7EC3\u4E60\uFF0C\u5916\u90E8\u7B54\u9898\u4E0D\u8BA1\u5165\u8FDB\u5EA6\u3002"}),Nr.map(([I,S])=>(0,n.jsxs)("a",{href:S,target:"_blank",rel:"noreferrer",children:[I," \u5E74\u82F1\u8BED\u4E8C",(0,n.jsx)(nu,{size:16})]},I))]}),Lr=(0,n.jsxs)("div",{className:"stack",children:[md,Mp]});return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("header",{children:(0,n.jsxs)("div",{className:"bar",children:[(0,n.jsxs)("button",{className:"brand",onClick:()=>bt(0),children:[(0,n.jsx)("img",{src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMDg2YjU4IiByeD0iMTQiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNOCAxM1ExNiAxMiAyMi41IDE3VjM3UTE2IDMyIDggMzNaTTQwIDEzUTMyIDEyIDI1LjUgMTdWMzdRMzIgMzIgNDAgMzNaIi8+PGNpcmNsZSBjeD0iMjQiIGN5PSIxMCIgcj0iNCIgZmlsbD0iI2ZmZDE2ZSIvPjwvc3ZnPgo=",width:39,height:39,alt:""}),"Mercyou ",(0,n.jsx)("span",{children:"Academy"})]}),(0,n.jsx)("nav",{children:or.map((I,S)=>{let R=rI[S];return(0,n.jsxs)("button",{className:e===S?"active":"",onClick:()=>bt(S),children:[(0,n.jsx)(R,{}),I,S===3&&wt.length>0&&(0,n.jsx)("em",{children:wt.length})]},S)})}),(0,n.jsxs)("button",{className:"sync",onClick:Ae,title:"\u5237\u65B0\u672C\u673A\u8BB0\u5F55",children:[u.includes("\u672C\u673A")?(0,n.jsx)(su,{}):(0,n.jsx)(du,{}),u]})]})}),(0,n.jsxs)("main",{children:[(0,n.jsxs)("div",{className:"row intro",children:[(0,n.jsxs)("h1",{children:[e===0?"\u8003\u7814\u82F1\u8BED\uFF08\u4E8C\uFF09":or[e],!e&&(0,n.jsx)("small",{children:"204"})]}),(0,n.jsxs)("div",{className:"streak",children:[(0,n.jsx)(ru,{fill:"#ffae51",stroke:"#ee8320"}),"\u8FDE\u7EED ",nr," \u5929"]})]}),e===0&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)("section",{className:"hero",children:[(0,n.jsx)("img",{className:"art",alt:"",src:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmaWxsPSJub25lIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8bWFzayBpZD0ibSI+PHBhdGggZmlsbD0idXJsKCNmYWRlKSIgZD0iTTAgMEg2MDBWMzAwSDB6Ii8+PC9tYXNrPgo8cGF0dGVybiBpZD0id2luZG93IiB3aWR0aD0iOSIgaGVpZ2h0PSIxOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTIgMTdWNkw0LjUgMiA3IDZWMTciIGZpbGw9IiMzOTg2N2QiLz48L3BhdHRlcm4+CjxwYXR0ZXJuIGlkPSJsaW5lcyIgd2lkdGg9IjYiIGhlaWdodD0iMTAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZGViNTc5Ii8+PC9wYXR0ZXJuPgo8ZyBpZD0ic3BpcmUiPjxwYXRoIGQ9Ik0tNyAwdi0zMmgydi02bDUtMTkgNSAxOXY2aDJWMCIgZmlsbD0iIzY0YWFhMCIvPjxwYXRoIGQ9Ik0wLTU2di03TS04LTMxSDgiIHN0cm9rZT0iIzY0YWFhMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTQiIHk9Ii0yNyIgd2lkdGg9IjgiIGhlaWdodD0iMjQiIGZpbGw9InVybCgjd2luZG93KSIvPjwvZz4KPGcgaWQ9ImFyY2giPjxwYXRoIGQ9Ik0wIDBoMTI4djYwaC03QzExOSAxIDkgMSA3IDYwSDAiIGZpbGw9IiMyMzc2NmUiLz48cGF0aCBkPSJNNSA1OEMxMC01IDExOC01IDEyMyA1OCIgc3Ryb2tlPSIjMTU1ODU5IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNLTUgNEg1VjU0SC01eiIgZmlsbD0iIzEzNGM0ZSIvPjxwYXRoIGQ9Ik0tNCAxMkg0VjQ0SC00eiIgZmlsbD0iIzQzOTE4OSIvPjwvZz4KPGcgaWQ9ImxpZ2h0Ij48cGF0aCBkPSJNMCAwVi00NyIgc3Ryb2tlPSIjMTA1MDRmIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBmaWxsPSIjMTA1MDRmIiBkPSJNLTQgMGwzLTIxaDJMNCAwTS00LTQ2bC0zLTEzIDctNiA3IDYtMyAxM3oiLz48cGF0aCBkPSJNLTQtNThoOGwtMiA5aC00eiIgZmlsbD0iI2ZmZGE4NiIvPjwvZz4KPGcgaWQ9IndoZWVsIj48Y2lyY2xlIHI9IjkiIGZpbGw9IiMxNTNjNDQiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNlMmU5ZGMiLz48L2c+CjxnIGlkPSJidXN3aW4iIGZpbGw9IiMxZDQ3NTAiPjxyZWN0IHdpZHRoPSIxNSIgaGVpZ2h0PSIxMiIgcng9IjIiLz48cGF0aCBkPSJNMyAyaDlMMyA4eiIgZmlsbD0iIzc2YWVhYyIvPjwvZz4KPC9kZWZzPgo8ZyBtYXNrPSJ1cmwoI20pIj4KPGNpcmNsZSBjeD0iMzg2IiBjeT0iMTQ2IiByPSIxMTEiIGZpbGw9IiNmZmRiOGUiLz4KPHBhdGggZD0iTTEwNSA5M3E4LTE1IDI3LTEyYzktMzEgNTUtMzQgNjMgMXExOC04IDMxIDExek00MDcgNjVxNy0xNCAyNC0xMWMxNS0yNiA0NS0yMiA1NCAwcTEzLTYgMjggMTF6TTI1MyAxMzBxOC0xNSAyNS0xMWM0LTIzIDQ0LTI3IDU0IDJxMTMtNiAyNSA5eiIgZmlsbD0iI2ZmZmRmMiIvPgo8cGF0aCBkPSJNMjMwIDY0cTgtMyAxNCA1IDItOSAxMi0xMG0tMzggMTdxNi0yIDEwIDMgMi02IDctN20yOTIgMjBxNy0yIDExIDQgMi04IDktOU0yODUgMzdxNiAwIDkgNSAzLTYgOS03IiBzdHJva2U9IiMzMjc1NzIiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTAgMjI1di00Nmg2NHYtMTZoMjF2LTE3aDl2LTE4aDN2MThoMTB2MzRoNDF2LTIzaDMwdjE2aDMxdjIzaDYydi0zNmgzMXYtOWg2MnYyMGg0NXYtMzZoMjR2LTE2aDE4djM0aDMxdi0zMWgyMHY0NWgyNHYtNDFoNzR2MTAweiIgZmlsbD0iI2FjZDljYSIvPgo8ZyBmaWxsPSIjNjhhZmE0Ij48cGF0aCBkPSJNNzUgMjI0di0zOGg3NHYtMTVoNTN2MTJoMzZ2LTI0aDk4djE5aDMxdi0zN2g0M3YzMWg1NXYtMjRoOTV2NzZ6Ii8+PHBhdGggZmlsbD0idXJsKCN3aW5kb3cpIiBkPSJNODEgMTg5aDI5NnYzNUg4MXptMTY0LTI3aDg4djI2aC04OHptMTI2LTE5aDM2djQxaC0zNnptMTAxIDdoODB2NDloLTgweiIvPjwvZz4KPHVzZSBocmVmPSIjc3BpcmUiIHg9IjE1MCIgeT0iMTg3Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjIwNCIgeT0iMTkxIi8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjI0MSIgeT0iMTY3Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjMzNCIgeT0iMTY3Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjM2OSIgeT0iMTQ4Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjQwOSIgeT0iMTQ4Ii8+PHVzZSBocmVmPSIjc3BpcmUiIHg9IjUxNSIgeT0iMTU5Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwNSAwKSI+CjxwYXRoIGQ9Ik00IDIyM1YxMDZoNDV2MTE3IiBmaWxsPSIjZjZkMDkwIi8+PHBhdGggZD0iTTQ5IDIyM1YxMDVsMTgtM3YxMjEiIGZpbGw9IiNiMTdhNDciLz48cGF0aCBkPSJNOSAyMTl2LTk5aDM1djk5IiBmaWxsPSJ1cmwoI2xpbmVzKSIvPjxwYXRoIGQ9Ik01NCAyMTl2LTk4bTctMXY5OSIgc3Ryb2tlPSIjODM1OTM5IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTMgNzdoNDZ2MzlIM3oiIGZpbGw9IiNlZmI3NjUiLz48cGF0aCBkPSJNNDkgNzdsMTkgM3YzM2wtMTkgM3oiIGZpbGw9IiNjMjhkNDkiLz4KPGcgc3Ryb2tlPSIjMTg1MzU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNmZmZhZTIiPjxjaXJjbGUgY3g9IjI2IiBjeT0iOTYiIHI9IjE2Ii8+PGVsbGlwc2UgY3g9IjU4IiBjeT0iOTYiIHJ4PSI2IiByeT0iMTMiLz48L2c+CjxjaXJjbGUgY3g9IjI2IiBjeT0iOTYiIHI9IjEyLjUiIHN0cm9rZT0iI2I2ODUzYyIgc3Ryb2tlLWRhc2hhcnJheT0iMS41IDUuMDQiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMjYgODV2MTFsOCA0TTU4IDg3djEwbC0zIDIiIHN0cm9rZT0iIzE2M2U0MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBmaWxsPSIjMTg1MzU2IiBkPSJNMCA3M2g1MXY2SDB6bTAgNDJoNTJ2NUgwek0yIDczbDE1LTE5aDIzbDExIDE5TTE1IDQ0bDE1LTMxIDEyIDMxeiIvPjxwYXRoIGZpbGw9IiMxMTNlNDIiIGQ9Ik01MSA3M2wtMTEtMTloMTFsMTkgMjJ2NWwtMTktMnptMCA0MiAxOS00djVsLTE5IDR6TTMwIDEzbDIyIDMySDQxeiIvPjxwYXRoIGQ9Ik0zMCAxOFYzIiBzdHJva2U9IiMxODUzNTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiA0M2gzM3YxMkgxNnoiIGZpbGw9IiNmMGI2NjgiLz48cGF0aCBkPSJNMTkgNDR2OW02LTl2OW02LTl2OW02LTl2OW03LTl2OSIgc3Ryb2tlPSIjMjg1NTU5IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMSA3M2wzLTE4IDMgMThtMzggMCAzLTE4IDMgMThtMTAgMSAzLTE0IDMgMTYiIGZpbGw9IiMyNDU0NTMiLz4KPC9nPgo8cGF0aCBkPSJNMCAyMzBxNy02NCA0OS00MmMtNS01OCA1Ni02MiA1Ny0xNXEyNy0yMCA0MSAyMWMyMC0yMSA1NyAxIDU5IDM2eiIgZmlsbD0iIzU0OWQ4NyIvPgo8cGF0aCBkPSJNNDk2IDIyN3EtNS0zNCAyOC0zOWMtOS00MiAyNi02MSA0Ny00MHE4LTQwIDQxLTQydjEyMHoiIGZpbGw9IiMzMzg5NzAiLz4KPHBhdGggZD0iTTU0OCAyMjRjLTUtMzMgMTUtNDcgMzEtNDJxMi0yNSAyNC0yNXY2N3oiIGZpbGw9IiMxYTY5NWQiLz4KPHBhdGggZD0iTTAgMjU0aDYwMHY0NkgweiIgZmlsbD0iIzkyY2ZjMSIvPgo8cGF0aCBkPSJNMCAyNzJoNjAwTTkzIDI5MGgxMzBtNjgtMTBoNTNtMzUgMTNoODNtMzMtMTRoNzgiIHN0cm9rZT0iI2Q2ZWVlMiIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwIDIyNSkiPjx1c2UgaHJlZj0iI2FyY2giLz48dXNlIGhyZWY9IiNhcmNoIiB4PSIxMjgiLz48dXNlIGhyZWY9IiNhcmNoIiB4PSIyNTYiLz48dXNlIGhyZWY9IiNhcmNoIiB4PSIzODQiLz48dXNlIGhyZWY9IiNhcmNoIiB4PSI1MTIiLz48L2c+CjxwYXRoIGQ9Ik0wIDIyNUg2MDAiIHN0cm9rZT0iIzE1M2Y0NCIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBhdGggZD0iTTAgMjE4SDYwMCIgc3Ryb2tlPSIjNjA5Yjg2IiBzdHJva2Utd2lkdGg9IjYiLz4KPHVzZSBocmVmPSIjbGlnaHQiIHg9IjE1NyIgeT0iMjE4Ii8+PHVzZSBocmVmPSIjbGlnaHQiIHg9IjM2MyIgeT0iMjE4Ii8+PHVzZSBocmVmPSIjbGlnaHQiIHg9IjU1NSIgeT0iMjE4Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOCAxNjApIj4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1NSIgZmlsbD0iI2VkNTczYiIgcng9IjEwIi8+PHBhdGggZD0iTTAgMjloMTE5djIzSDB6IiBmaWxsPSIjZDY0MTJlIi8+CjxwYXRoIGQ9Ik0wIDI2aDExOSIgc3Ryb2tlPSIjZmZjZTdjIiBzdHJva2Utd2lkdGg9IjMiLz4KPHVzZSBocmVmPSIjYnVzd2luIiB4PSI3IiB5PSI3Ii8+PHVzZSBocmVmPSIjYnVzd2luIiB4PSIyNiIgeT0iNyIvPjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iNDUiIHk9IjciLz48dXNlIGhyZWY9IiNidXN3aW4iIHg9IjY0IiB5PSI3Ii8+PHVzZSBocmVmPSIjYnVzd2luIiB4PSI4MyIgeT0iNyIvPjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iMTAxIiB5PSI3Ii8+Cjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iNyIgeT0iMzIiLz48dXNlIGhyZWY9IiNidXN3aW4iIHg9IjI2IiB5PSIzMiIvPjx1c2UgaHJlZj0iI2J1c3dpbiIgeD0iNDUiIHk9IjMyIi8+PHVzZSBocmVmPSIjYnVzd2luIiB4PSI2NCIgeT0iMzIiLz48cmVjdCB4PSI4NCIgeT0iMzEiIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMSIgcng9IjEiIGZpbGw9IiMxNTNmNDQiLz48dXNlIGhyZWY9IiNidXN3aW4iIHg9IjEwMiIgeT0iMzIiLz48cGF0aCBkPSJNMTE1IDQ3aDV2NGgtNXoiIGZpbGw9IiNmZmYyYjgiLz48dXNlIGhyZWY9IiN3aGVlbCIgeD0iMjIiIHk9IjUxIi8+PHVzZSBocmVmPSIjd2hlZWwiIHg9IjEwMiIgeT0iNTEiLz4KPC9nPgo8cGF0aCBkPSJNMTEzIDI4NWg5NG0yMCA5aDU3bTE1My05aDU2bTQzIDloMzkiIHN0cm9rZT0iIzRlYTM5NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9nPjwvc3ZnPgo="}),(0,n.jsxs)("div",{className:"heroText",children:[(0,n.jsxs)("div",{className:"eyebrow",children:[(0,n.jsx)(uu,{}),Sa<0?"\u8BFE\u7A0B\u56DE\u987E":"\u7B2C "+String(vt+1).padStart(2,"0")+" \u5173",(0,n.jsx)("i",{}),At[Qe(vt)]]}),(0,n.jsx)("h2",{children:mr.name}),(0,n.jsx)("div",{className:"eng",children:mr.title}),(0,n.jsxs)("div",{className:"meta",children:[(0,n.jsx)(ou,{}),"\u7EA6 ",Ap," \u5206\u949F",(0,n.jsx)("i",{}),(0,n.jsx)(ll,{}),"5 \u9053\u9898"]}),(0,n.jsxs)("button",{className:"primary",onClick:()=>nd(vt),children:[(0,n.jsx)(sl,{fill:"currentColor"}),Sa<0?"\u91CD\u65B0\u7EC3\u4E60":id.length?"\u7EE7\u7EED\u5B66\u4E60":"\u5F00\u59CB\u5B66\u4E60"]})]})]}),(0,n.jsxs)("div",{className:"cols",children:[kp,Lr]})]}),e===1&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsx)("h2",{children:"\u8BFE\u7A0B\u8FDB\u5EA6"}),(0,n.jsxs)("b",{children:[ir," / ",G.length," \u5173"]})]}),(0,n.jsx)("progress",{value:bo,max:Mt.length}),(0,n.jsxs)("small",{children:["\u5DF2\u7B54\u5BF9 ",bo," / ",Mt.length," \u9898 \xB7 \u5404\u5173\u53EF\u81EA\u7531\u9009\u62E9"]})]}),(0,n.jsx)("div",{className:"filters",children:["\u5168\u90E8",...At].map((I,S)=>(0,n.jsx)("button",{onClick:()=>Ne(S-1),className:q===S-1?"active":"",children:I},I))}),At.map((I,S)=>(q===-1||q===S)&&(0,n.jsxs)("section",{className:"panel",children:[(0,n.jsxs)("div",{className:"row heading",children:[(0,n.jsxs)("h2",{children:[I," ",(0,n.jsxs)("small",{children:[G.filter((R,X)=>Qe(X)===S).length," \u5173"]})]}),(0,n.jsx)("button",{className:"text",onClick:()=>ja(rd(S),I+"\u81EA\u6D4B"),children:"\u968F\u673A\u81EA\u6D4B"})]}),G.map((R,X)=>Qe(X)===S&&pr(X))]},I))]}),Lr]}),e===2&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("div",{className:"stack",children:[Dp,(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u4E13\u9879\u9009\u62E9\u9898"}),(0,n.jsx)("div",{className:"filters",children:At.map((I,S)=>(0,n.jsx)("button",{className:"active",onClick:()=>ja(rd(S),I),children:I},I))})]})]}),(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u7EFC\u5408\u7EC3\u4E60"}),(0,n.jsx)("p",{children:"\u4F18\u5148\u4ECE 5 \u4E2A\u4E0D\u540C\u5173\u5361\u5404\u62BD\u4E00\u9053\u65B0\u9898\uFF0C\u7B54\u9519\u7684\u9898\u5728\u672C\u8F6E\u672B\u5C3E\u91CD\u7EC3\u3002"}),(0,n.jsxs)("button",{className:"primary full",onClick:()=>ja(rd(),"\u7EFC\u5408\u7EC3\u4E60"),children:[(0,n.jsx)(pu,{}),"\u5F00\u59CB\u7EC3\u4E60"]})]}),gr]})]}),e===3&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsxs)("div",{className:"row",children:[(0,n.jsxs)("h2",{children:["\u5F85\u590D\u4E60 \xB7 ",wt.length]}),!!wt.length&&(0,n.jsx)("button",{className:"soft",onClick:()=>ja(wt.slice(0,10),"\u5230\u671F\u590D\u4E60"),children:"\u5F00\u59CB\u590D\u4E60"})]}),!wt.length&&(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)("p",{children:"\u76EE\u524D\u6CA1\u6709\u5230\u671F\u9898\u76EE\u3002\u7B54\u9519\u7684\u9898\u4F1A\u5728\u672C\u8F6E\u672B\u5C3E\u518D\u6B21\u51FA\u73B0\uFF0C\u7B54\u5BF9\u540E\u9694\u5929\u518D\u7EC3\u3002"}),(0,n.jsx)("button",{className:"soft",onClick:()=>bt(1),children:"\u67E5\u770B\u8BFE\u7A0B"})]}),wt.map(I=>(0,n.jsxs)("button",{className:"record",onClick:()=>ja([I],"\u5355\u9898\u590D\u4E60"),children:[(0,n.jsxs)("small",{children:[G[ia[I].u].name," \xB7 ",Be[I].ok?"\u5230\u671F\u590D\u4E60":"\u5F85\u8BA2\u6B63"]}),examStem(ia[I])]},I))]}),(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u9519\u9898\u672C"}),(0,n.jsxs)("p",{children:["\u5171\u9519\u8FC7 ",To.length," \u9898\uFF0C\u5176\u4E2D ",To.filter(I=>Be[I].ok).length," \u9898\u5DF2\u8BA2\u6B63\u3002\u8FDE\u7EED\u7B54\u5BF9\u540E\uFF0C\u4F9D\u6B21\u95F4\u9694 1\u30013\u30017\u300115\u300130 \u5929\u590D\u4E60\u3002"]}),(0,n.jsx)("button",{disabled:!To.length,className:"soft",onClick:()=>ja(To,"\u5386\u53F2\u9519\u9898"),children:"\u91CD\u7EC3\u5386\u53F2\u9519\u9898"})]}),md]})]}),e===4&&(0,n.jsxs)("div",{className:"cols",children:[(0,n.jsxs)("div",{className:"stack",children:[(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u5B66\u4E60\u8BB0\u5F55"}),(0,n.jsxs)("p",{children:["\u5B66\u4E60 ",$l.size," \u5929 \xB7 \u901A\u8FC7 ",ir," \u5173 \xB7 \u7B54\u5BF9 ",bo," \u9053\u4E0D\u540C\u7684\u9898"]}),(0,n.jsx)("progress",{value:bo,max:Mt.length}),(0,n.jsx)("p",{children:"\u8BB0\u5F55\u548C\u8349\u7A3F\u4EC5\u4FDD\u5B58\u5728\u5F53\u524D\u6D4F\u89C8\u5668\u3002"}),(0,n.jsxs)("button",{className:"soft",onClick:()=>wp("English204-"+h+".json",JSON.stringify({log:t,units:G,essays:Bo},null,2),"application/json"),children:[(0,n.jsx)(iu,{}),"\u5BFC\u51FA\u8BB0\u5F55\u548C\u9898\u5E93"]})]}),(0,n.jsxs)("section",{className:"panel box",children:[(0,n.jsx)("h2",{children:"\u6700\u8FD1\u7EC3\u4E60"}),!t.length&&(0,n.jsx)("p",{children:"\u63D0\u4EA4\u7B54\u6848\u540E\u53EF\u5728\u8FD9\u91CC\u67E5\u770B\u8BB0\u5F55\u3002"}),t.slice(-30).reverse().map(I=>{let S=ia[I.q];return(0,n.jsxs)("details",{className:"record",children:[(0,n.jsxs)("summary",{children:[(0,n.jsxs)("small",{children:[I.day," \xB7 ",S?I.ok?"\u7B54\u5BF9":"\u7B54\u9519":I.ok?"\u81EA\u8BC4\u901A\u8FC7":"\u5F85\u4FEE\u6539"]}),S?examStem(S):I.mode]}),(0,n.jsx)("p",{className:"pre",children:I.answer}),S?(0,n.jsxs)(n.Fragment,{children:[G[S.u].passage&&(0,n.jsx)("p",{className:"passage",children:G[S.u].passage}),(0,n.jsx)(bd,{id:S.id,selected:I.answer}),(0,n.jsx)("button",{className:"soft",onClick:()=>ja([S.id],"\u5355\u9898\u7EC3\u4E60"),children:"\u91CD\u7EC3"})]}):(0,n.jsx)("button",{className:"soft",onClick:()=>cd(+I.q.slice(1)),children:"\u6253\u5F00\u6700\u65B0\u7A3F"})]},I.id)})]})]}),(0,n.jsxs)("div",{className:"stack",children:[md,(0,n.jsx)(cI,{}),gr]})]})]})]})}(0,Tp.createRoot)(document.getElementById("root")).render((0,n.jsx)(bp,{}));})();
 /*! Bundled license information:
 
 react/cjs/react.production.js:

@@ -31,10 +31,25 @@ assert.equal(english.length,84)
 assert.equal(read(en,'写作').length,4)
 const tasks=english.flatMap(u=>u.rows)
 assert.equal(new Set(tasks.map(q=>q.id)).size,420)
+// Inspect the same English labels rendered before submission. Grading uses the original keys.
+const helpers=require('esbuild').transformSync(
+  fs.readFileSync(en+'/源码/app/examView.ts','utf8'), {loader:'ts',format:'cjs'}
+)
+const view={exports:{}}
+new Function('module',helpers.code)(view)
+const {examStem,examChoice,examQuestion}=view.exports
 for(const [i,u] of english.entries()){
+  assert(!/\p{Script=Han}/u.test(u.passage),u.title)
   assert.equal(u.rows.length,5)
   for(const q of u.rows){
     assert.equal(q.u,i)
+    const labels=q.options.map(v=>examChoice(q,v))
+    assert.equal(new Set(labels.map(s=>s.toLowerCase())).size,q.options.length,q.id)
+    assert(!/\p{Script=Han}/u.test([examStem(q),examQuestion(q),...labels].join(' ')),q.id)
+    assert(labels.every(s=>s.trim())&&examStem(q).trim(),q.id)
+    if(q.id==='u27q2')assert.equal(examStem(q),'Inspectors ____ the rules by issuing fines.')
+    if(q.id==='u27q0')assert(examQuestion(q).includes('proposed')&&labels.includes('put forward'))
+    if(q.id==='u1q4')assert(!labels.some(s=>s.toLowerCase().includes('ruled out')))
     assert(q.zh&&q.en&&q.why&&q.reason&&q.options.includes(q.answer),q.id)
     assert.equal(new Set(q.options).size,q.options.length,q.id)
   }

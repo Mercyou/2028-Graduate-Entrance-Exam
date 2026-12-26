@@ -25,7 +25,7 @@ function Pad({q}:{q:string}){
  useEffect(()=>restore(localStorage.getItem(k)||''),[k])
  function point(e:React.PointerEvent<HTMLCanvasElement>){let c=e.currentTarget,b=c.getBoundingClientRect();return [(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height] as const}
  function save(){drawing.current=false;try{localStorage.setItem(k,ref.current!.toDataURL())}catch{}}
- return <div className="pad"><div className="row"><strong>草稿 · Notes</strong><small>仅本机 · Local</small><button onClick={()=>{const s=history.current.pop();if(s){restore(s);localStorage.setItem(k,s)}}}><Undo2 size={18}/>撤销 Undo</button><button onClick={()=>{history.current.push(ref.current!.toDataURL());restore('');save()}}><Trash2 size={18}/>清空 Clear</button></div>
+ return <div className="pad"><div className="row"><strong>草稿</strong><small>仅本机</small><button onClick={()=>{const s=history.current.pop();if(s){restore(s);localStorage.setItem(k,s)}}}><Undo2 size={18}/>撤销</button><button onClick={()=>{history.current.push(ref.current!.toDataURL());restore('');save()}}><Trash2 size={18}/>清空</button></div>
  <canvas ref={ref} width={1200} height={900} onPointerDown={e=>{if(drawing.current)return;const c=e.currentTarget;c.setPointerCapture(e.pointerId);history.current=history.current.slice(-10).concat(c.toDataURL());drawing.current=true;let g=c.getContext('2d')!;g.lineWidth=5;g.lineCap='round';g.strokeStyle='#263c83';g.beginPath();g.moveTo(...point(e))}} onPointerMove={e=>{if(!drawing.current||!e.currentTarget.hasPointerCapture(e.pointerId))return;let g=e.currentTarget.getContext('2d')!;g.lineTo(...point(e));g.stroke()}} onPointerUp={save} onPointerCancel={save}/></div>
 }
 export default function Page(){
@@ -106,16 +106,15 @@ export default function Page(){
  const [questionEN,solutionEN,topicEN]=english[q]
  const id=Number(q.split('-')[0])
  const [title,answer,explain]=questions[q],u=papers[q]?[q.slice(0,4)+' 数学二 · 第 '+q.slice(5)+' 题','']:units[Number(q.split('-')[0])]
- return <main className="lesson"><div className="row"><button onClick={()=>go(tab)} aria-label="退出"><X/></button><b>{retry?'错题订正 · Retry':modeName(mode)}</b><small>{retry?`剩余 ${list.length-pos} 题`:`${pos+1} / ${total}`}</small></div><progress max={total} value={score+(retry?pos-total:0)+Number(!!result?.ok)}/>
- <div className="work"><section className="panel"><div className="row"><label>{u[0]}{en(topicEN||names[id])}</label><button onClick={()=>P(!pad)}><PenLine size={17}/>{pad?'收起 · Hide':'草稿 · Notes'}</button></div>
- {!isJudge(q)&&!result&&mode===u[0]&&+q.split('-')[1]<5&&<p className="hint">{u[1]}{en(tips[id])}</p>}
- <h2>{title}{en(questionEN)}</h2>{retry&&<p className="hint">再独立做一次，答对即可完成订正。{en("Try again on your own. A correct answer clears this item.")}</p>}
- {isJudge(q)?<div className="judge"><button disabled={!!result} className={result?.answer==='1'?'selected':''} onClick={()=>submit('1')}>正确 · True</button><button disabled={!!result} className={result?.answer==='0'?'selected':''} onClick={()=>submit('0')}>错误 · False</button></div>:<form onSubmit={e=>{e.preventDefault();if(input.trim()&&!result)submit(input.trim())}}>
- <input ref={field} enterKeyHint="go" onKeyDown={e=>{if(e.key==="Enter"&&e.repeat)e.preventDefault()}} aria-label="答案" value={input} maxLength={32} placeholder="数字或分数 · Number or fraction" disabled={!!result} onChange={e=>I(e.target.value)}/>
- {!result&&<><div className="keys">{['−','/','.'].map(v=><button type="button" key={v} onClick={()=>I(input+v)}>{v}</button>)}<button type="button" onClick={()=>I('')}>清空 · Clear</button></div>
- <button className="primary" disabled={!input.trim()}>提交答案 · Check</button><button type="button" onClick={()=>submit('不会')}>还不会，看看解析 · Show solution</button></>}
+ return <main className="lesson"><div className="row"><button onClick={()=>go(tab)} aria-label="退出"><X/></button><b>数学（二）</b><small>{retry?`剩余 ${list.length-pos} 题`:`${pos+1} / ${total}`}</small></div><progress max={total} value={score+(retry?pos-total:0)+Number(!!result?.ok)}/>
+ <div className="work"><section className="panel"><div className="row"><label>{isJudge(q)?'判断题':'填空题'}</label><button onClick={()=>P(!pad)}><PenLine size={17}/>{pad?'收起':'草稿'}</button></div>
+ <h2>{title}</h2>
+ {isJudge(q)?<div className="judge"><button disabled={!!result} className={result?.answer==='1'?'selected':''} onClick={()=>submit('1')}>正确</button><button disabled={!!result} className={result?.answer==='0'?'selected':''} onClick={()=>submit('0')}>错误</button></div>:<form onSubmit={e=>{e.preventDefault();if(input.trim()&&!result)submit(input.trim())}}>
+ <input ref={field} enterKeyHint="go" onKeyDown={e=>{if(e.key==="Enter"&&e.repeat)e.preventDefault()}} aria-label="答案" value={input} maxLength={32} placeholder="请输入答案" disabled={!!result} onChange={e=>I(e.target.value)}/>
+ {!result&&<><div className="keys">{['−','/','.'].map(v=><button type="button" key={v} onClick={()=>I(input+v)}>{v}</button>)}<button type="button" onClick={()=>I('')}>清空</button></div>
+ <button className="primary" disabled={!input.trim()}>提交答案</button><button type="button" onClick={()=>submit('不会')}>跳过并查看解析</button></>}
  </form>}{err}
- {result&&<><div role="status" className={result.ok?'yes':'no'}><b>{result.ok?'回答正确 · Correct  +10 XP':'答案 · Answer '+(isJudge(q)?answer==='1'?'正确':'错误':answer)+' · 本轮末尾重做 / Retry at the end'}</b></div><Coach q={q} input={result.answer}/><button ref={advance} className="primary" onClick={advanceQuestion}>{pos+1<total?'下一题 · Next':remaining?(retry?'继续订正':'开始订正')+' · Retry ('+remaining+')':'查看结果 · Results'} <ArrowRight/></button></>}</section>
+ {result&&<><div role="status" className={result.ok?'yes':'no'}><b>{result.ok?'回答正确 · Correct  +10 XP':'答案 · Answer '+(isJudge(q)?answer==='1'?'正确':'错误':answer)+' · 本轮末尾重做 / Retry at the end'}</b></div><div className="hint"><b>{u[0]}</b>{en(topicEN||names[id])}{en(questionEN)}{u[1]&&<p>{u[1]}{en(tips[id])}</p>}</div><Coach q={q} input={result.answer}/><button ref={advance} className="primary" onClick={advanceQuestion}>{pos+1<total?'下一题 · Next':remaining?(retry?'继续订正':'开始订正')+' · Retry ('+remaining+')':'查看结果 · Results'} <ArrowRight/></button></>}</section>
  {pad&&<Pad key={q} q={q}/>}</div></main>
  }
 

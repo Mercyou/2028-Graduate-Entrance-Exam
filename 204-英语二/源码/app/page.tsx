@@ -1,6 +1,7 @@
 'use client'
 import {useState,useRef,useEffect} from 'react'
 import {BookOpen,House,Map,NotebookPen,RotateCcw,Flame,Cloud,CloudOff,ChevronRight,Check,X,ChartNoAxesColumn,Play,Download,Bell,Clock3,Layers,BookMarked,Languages,TextSearch,PenLine,Mail,ClipboardList,Target,Volume2,BookA,Library,Lightbulb,CalendarDays,ExternalLink,CircleCheck,Shuffle,Headphones,GraduationCap,FileText} from 'lucide-react'
+import {examStem,examQuestion,examChoice,reviewChoice,reviewPrompt} from './examView'
 import {Explain} from './explain'
 import {units,groups,group,bank,tasks,essays,papers} from './course'
 const titles=['首页','课程','练习','复习','我的'],icons=[House,Map,NotebookPen,RotateCcw,ChartNoAxesColumn],marks=[BookA,Layers,ClipboardList,TextSearch,BookMarked,Languages,Mail,ChartNoAxesColumn]
@@ -79,7 +80,7 @@ export default function Page(){
  function save(id:string,mode:string,answer:string,ok:boolean){
  const a={id:(crypto.randomUUID?.()??Date.now()+'-'+Math.random()),q:id,mode,t:Date.now(),day:date(),answer,ok}
  const all=merge(read(),[a])
- try{localStorage.setItem(key,JSON.stringify(all))}catch{E('本机无法保存，请检查浏览器存储空间。');return}
+ try{localStorage.setItem(key,JSON.stringify(all))}catch{E('Unable to save. Check browser storage.');return}
  L(all);S('同步中');send();return a
  }
  function submit(){
@@ -111,35 +112,37 @@ export default function Page(){
  window.speechSynthesis.cancel();window.speechSynthesis.speak(a)
  }
  function write(i:number){W(i);F(localStorage.getItem('draft'+i)??latest['w'+i]?.answer??'');M(false);C([]);top()}
- const close=(label:string)=><div className="row close"><b>{label}</b><button data-native className="circle" aria-label="退出" onClick={()=>go(tab)}><X/></button></div>
+ const close=(label:string)=><div className="row close"><b>{label}</b><button data-native className="circle" aria-label="Exit" onClick={()=>go(tab)}><X/></button></div>
  const error=err&&<p role="alert" className="bad">{err}</p>
  if(essay>=0){
  const w=essays[essay]
- return <main className="slim">{close(w.title)}<div className="sheet"><h2>{w.en}</h2><p>{w.cn}</p>
+ return <main className="slim">{close(essay?"Writing":"Translation")}<div className="sheet"><h2 lang="en">{w.en}{(essay===1||essay===2)&&' Write about 100 words.'}</h2>{marked&&<p>{w.cn}</p>}
  {w.content&&<p className="passage">{w.content}</p>}
- {w.chart&&<div className="chart"><b>Main purpose of library visits</b><p>2019 浅绿　2024 深绿</p>{['Borrowing','Study','Events'].map((t,j)=><div className="bars" key={t}>{t}<div>{[[60,30,10][j],[40,40,20][j]].map((v,k)=><div key={k} style={{width:v+'%'}}>{v}%</div>)}</div></div>)}</div>}
- <textarea aria-label="我的答案" maxLength={3000} placeholder={essay?'Write your answer here…':'输入你的译文…'} value={text} onChange={e=>{F(e.target.value);localStorage.setItem('draft'+essay,e.target.value);C([]);M(false)}}/>
- <div className="row"><small>草稿仅保存在本机</small><b>{essay?(text.match(/[a-zA-Z]+(?:['’-][A-Za-z]+)*/g)||[]).length+' 词':text.trim().length+' 字'}</b></div>
- {!marked?<button className="primary full" disabled={!text.trim()} onClick={()=>M(true)}>对照参考{essay?'范文':'译文'}</button>:<><h3>参考{essay?'范文':'译文'}</h3><p className="passage">{w.sample}</p><h3>逐项自评</h3><p>勾选已做到的项目。可修改原稿后重新对照。</p>{w.check.map((v,i)=><label className="check" key={v}><input type="checkbox" checked={!!checks[i]} onChange={()=>C(w.check.map((_,j)=>i===j?!checks[j]:!!checks[j]))}/>{v}</label>)}
+ {w.chart&&<div className="chart"><b>Main purpose of library visits</b><p>2019 (light green) · 2024 (dark green)</p>{['Borrowing','Study','Events'].map((t,j)=><div className="bars" key={t}>{t}<div>{[[60,30,10][j],[40,40,20][j]].map((v,k)=><div key={k} style={{width:v+'%'}}>{v}%</div>)}</div></div>)}</div>}
+ <textarea aria-label="Your answer" maxLength={3000} placeholder={essay?'Write your answer here…':'Write your Chinese translation here…'} value={text} onChange={e=>{F(e.target.value);localStorage.setItem('draft'+essay,e.target.value);C([]);M(false)}}/>
+ <div className="row"><small>Local draft</small><b>{essay?(text.match(/[a-zA-Z]+(?:['’-][A-Za-z]+)*/g)||[]).length+' words':text.trim().length+' characters'}</b></div>
+ {!marked?<button className="primary full" disabled={!text.trim()} onClick={()=>M(true)}>Submit answer</button>:<><h3>参考{essay?'范文':'译文'}</h3><p className="passage">{w.sample}</p><h3>逐项自评</h3><p>勾选已做到的项目。可修改原稿后重新对照。</p>{w.check.map((v,i)=><label className="check" key={v}><input type="checkbox" checked={!!checks[i]} onChange={()=>C(w.check.map((_,j)=>i===j?!checks[j]:!!checks[j]))}/>{v}</label>)}
  <button className="primary full" onClick={()=>{if(save('w'+essay,w.title,text,checks.filter(Boolean).length===3)){localStorage.removeItem('draft'+essay);go(4)}}}>保存作品与自评 · {checks.filter(Boolean).length} / 3</button></>}{error}</div></main>
  }
  if(lesson>=0){
  const u=units[lesson],n=count(lesson)
- return <main className="slim">{close('第 '+(lesson+1)+' 关 · '+groups[group(lesson)])}<section className="sheet"><span className="tag"><Lightbulb/>课前讲解</span><h1>{u.name}</h1><div className="eng">{u.title}</div><h3>这一关怎么做</h3><p>{u.tip}</p><p lang="en">{u.guide}</p><button className="primary full" onClick={()=>start(lesson)}><Play fill="currentColor"/>{n===5?'再次练习':n?'继续练习':'开始答题'} · {n===5?5:5-n} 题</button>{n>0&&n<5&&<button className="text full" onClick={()=>start(lesson,true)}>从头练习全部 5 题</button>}</section></main>
+ return <main className="slim">{close('第 '+(lesson+1)+' 关 · '+groups[group(lesson)])}<section className="sheet"><h1>{u.title}</h1><button className="primary full" onClick={()=>start(lesson)}><Play fill="currentColor"/>{n===5?'再次练习':n?'继续练习':'开始答题'} · {n===5?5:5-n} 题</button>{n>0&&n<5&&<button className="text full" onClick={()=>start(lesson,true)}>从头练习全部 5 题</button>}</section></main>
  }
  if(session){
  const {title,pos,total,list,score,options}=session
  const u=units[q?.u??0]
- return <main className="slim">{close(title)}{!q?<section className="sheet center"><CircleCheck size={56}/><h1>本轮完成</h1><p>首轮答对 {score} / {total} 题{total>score?'，错题已全部订正。':'，全部正确。'}</p>
+ return <main className="slim">{close("English II")}{!q?<section className="sheet center"><CircleCheck size={56}/><h1>本轮完成</h1><p>首轮答对 {score} / {total} 题{total>score?'，错题已全部订正。':'，全部正确。'}</p>
  {current>=0&&<button className="primary full" onClick={()=>intro(current)}>继续学习 · {units[current].name}</button>}<button className="text full" onClick={()=>go(tab)}>返回{titles[tab]}</button></section>:<>
- <div className="row"><b>{pos>=total?'错题重练 · 剩余 '+(list.length-pos)+' 题':groups[group(q.u)]+' · '+(pos+1)+' / '+total}</b><small>数字键选择 · 回车确认</small></div>
+ <div className="row"><b>{pos>=total?'Review · '+(list.length-pos)+' left':'Question '+(pos+1)+' / '+total}</b></div>
  <progress value={pos} max={list.length}/>
- <div className="sheet quiz">{u.passage&&<><div className="row"><b>阅读材料</b><button data-native className="text" onClick={()=>speak(u.passage)}><Volume2/>朗读</button></div><p className="passage">{group(q.u)===2?u.passage.split(/(\(\d\))/).map((part,k)=>part==='('+(u.rows.indexOf(q)+1)+')'?<mark key={k}>{part}</mark>:part):u.passage}</p></>}
- <div className="row"><h2 lang="en">{q.en}</h2>{!u.passage&&<button data-native className="circle" aria-label="朗读" onClick={()=>speak(q.en)}><Volume2/></button>}</div>
- <p>{q.zh}</p>
- {options.map((v,i)=><button key={v} aria-pressed={v===selected} disabled={!!result} className={'option '+(result?(v===q.answer?'good':v===selected?'bad':''):selected===v?'chosen':'')} onClick={()=>choose(v)}><b>{'ABCDEFG'[i]}</b>{v}{result&&v===q.answer&&<Check/>}</button>)}
- {result&&<section className={'feedback '+(result.ok?'good':'bad')} role="status"><b>{result.ok?'回答正确':'本轮末尾再练一次'}</b><Explain id={q.id} selected={selected}/></section>}
- {!result&&!selected&&<button className="text full" onClick={()=>{const a=save(q.id,session.title,'还不会',false);if(a){choose(a.answer);R(a)}}}>还不会，查看推导与解析</button>}{error}<button className="primary full" disabled={!selected} onClick={submit}>{result?(pos===list.length-1&&result.ok?'完成本轮':'下一题'):'提交答案'}</button>
+ <div className="sheet quiz">{u.passage&&<><p className="passage">{group(q.u)===2?u.passage.split(/(\(\d\))/).map((part,k)=>part==='('+(u.rows.indexOf(q)+1)+')'?<mark key={k}>{part}</mark>:part):u.passage}</p></>}
+ <h2 lang="en">{examStem(q)}</h2>
+ {examQuestion(q)&&<p lang="en">{examQuestion(q)}</p>}
+ {options.map((v,i)=><button key={v} aria-pressed={v===selected} disabled={!!result} className={'option '+(result?(v===q.answer?'good':v===selected?'bad':''):selected===v?'chosen':'')} onClick={()=>choose(v)}><b>{'ABCDEFG'[i]}</b><span lang="en">{examChoice(q,v)}</span>{result&&v===q.answer&&<Check/>}</button>)}
+ {result&&<section className={'feedback '+(result.ok?'good':'bad')} role="status"><b>{result.ok?'回答正确':'本轮末尾再练一次'}</b><p>{reviewPrompt(q)}</p><button data-native className="text" onClick={()=>speak(u.passage||examStem(q).replace('____',q.answer))}><Volume2/>朗读</button>
+ <Explain id={q.id} selected={selected}/>
+ <details data-native><summary>考点与选项对照</summary><p>{u.tip}</p><p lang="en">{u.guide}</p>{options.map((v,i)=><p key={v}>{'ABCDEFG'[i]} · {reviewChoice(q,v)}</p>)}</details></section>}
+ {!result&&!selected&&<button className="text full" onClick={()=>{const a=save(q.id,session.title,'还不会',false);if(a){choose(a.answer);R(a)}}}>Skip</button>}{error}<button className="primary full" disabled={!selected} onClick={submit}>{result?(pos===list.length-1&&result.ok?'完成本轮':'下一题'):'Submit answer'}</button>
  </div></>}</main>
  }
  const unit=units[active],minutes=group(active)<2?5:10
@@ -171,10 +174,10 @@ export default function Page(){
  {tab===2&&<div className="cols"><div className="stack">{practice}<section className="panel box"><h2>专项选择题</h2><div className="filters">{groups.map((g,j)=><button className="active" key={g} onClick={()=>begin(sample(j),g)}>{g}</button>)}</div></section></div><div className="stack"><section className="panel box"><h2>综合练习</h2><p>优先从 5 个不同关卡各抽一道新题，答错的题在本轮末尾重练。</p><button className="primary full" onClick={()=>begin(sample(),'综合练习')}><Shuffle/>开始练习</button></section>{info}</div></div>}
  {tab===3&&<div className="cols"><section className="panel box"><div className="row"><h2>待复习 · {due.length}</h2>{!!due.length&&<button className="soft" onClick={()=>begin(due.slice(0,10),'到期复习')}>开始复习</button>}</div>
  {!due.length&&<><p>目前没有到期题目。答错的题会在本轮末尾再次出现，答对后隔天再练。</p><button className="soft" onClick={()=>go(1)}>查看课程</button></>}
- {due.map(k=><button key={k} className="record" onClick={()=>begin([k],'单题复习')}><small>{units[bank[k].u].name} · {latest[k].ok?'到期复习':'待订正'}</small>{bank[k].en}</button>)}</section>
+ {due.map(k=><button key={k} className="record" onClick={()=>begin([k],'单题复习')}><small>{units[bank[k].u].name} · {latest[k].ok?'到期复习':'待订正'}</small>{examStem(bank[k])}</button>)}</section>
  <div className="stack"><section className="panel box"><h2>错题本</h2><p>共错过 {mistakes.length} 题，其中 {mistakes.filter(k=>latest[k].ok).length} 题已订正。连续答对后，依次间隔 1、3、7、15、30 天复习。</p><button disabled={!mistakes.length} className="soft" onClick={()=>begin(mistakes,'历史错题')}>重练历史错题</button></section>{goal}</div></div>}
  {tab===4&&<div className="cols"><div className="stack"><section className="panel box"><h2>学习记录</h2><p>学习 {days.size} 天 · 通过 {done} 关 · 答对 {learned} 道不同的题</p><progress value={learned} max={tasks.length}/><p>答题记录和已提交的作品随账号同步。草稿只保存在当前浏览器。</p><button className="soft" onClick={()=>download('English204-'+day+'.json',JSON.stringify({log,units,essays},null,2),'application/json')}><Download/>导出记录和题库</button></section>
- <section className="panel box"><h2>最近练习</h2>{!log.length&&<p>提交答案后可在这里查看记录。</p>}{log.slice(-30).reverse().map(a=>{const q=bank[a.q];return <details className="record" key={a.id}><summary><small>{a.day} · {q?(a.ok?'答对':'答错'):(a.ok?'自评通过':'待修改')}</small>{q?q.en:a.mode}</summary><p className="pre">{a.answer}</p>{q?<>{units[q.u].passage&&<p className="passage">{units[q.u].passage}</p>}<Explain id={q.id} selected={a.answer}/><button className="soft" onClick={()=>begin([q.id],'单题练习')}>重练</button></>:<button className="soft" onClick={()=>write(+a.q.slice(1))}>打开最新稿</button>}</details>})}</section></div><div className="stack">{goal}<Reminder/>{info}</div></div>}
+ <section className="panel box"><h2>最近练习</h2>{!log.length&&<p>提交答案后可在这里查看记录。</p>}{log.slice(-30).reverse().map(a=>{const q=bank[a.q];return <details className="record" key={a.id}><summary><small>{a.day} · {q?(a.ok?'答对':'答错'):(a.ok?'自评通过':'待修改')}</small>{q?examStem(q):a.mode}</summary><p className="pre">{a.answer}</p>{q?<>{units[q.u].passage&&<p className="passage">{units[q.u].passage}</p>}<Explain id={q.id} selected={a.answer}/><button className="soft" onClick={()=>begin([q.id],'单题练习')}>重练</button></>:<button className="soft" onClick={()=>write(+a.q.slice(1))}>打开最新稿</button>}</details>})}</section></div><div className="stack">{goal}<Reminder/>{info}</div></div>}
  </main></>
 }
 
