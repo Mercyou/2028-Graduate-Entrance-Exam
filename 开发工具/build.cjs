@@ -39,7 +39,10 @@ function bank(k,src,dir){
       })}))
     save(dir,'练习.json',sets.slice(0,18))
     save(dir,'综合题.json',sets.slice(18))
-    console.log('Control',sets.length,pool.length)
+    const data=evaluate(src,"export {papers,paperIds} from './papers'; export {lessons} from './reader'")
+    save(dir,'教材讲义.json',data.lessons.map((row,i)=>({unit:units[i][0],content:row})))
+    save(dir,'真题与模拟.json',data.papers.map(({rows,...meta},i)=>({...meta,rows:rows.map(([topic,prompt,promptEN,key,why,whyEN],j)=>({id:data.paperIds[i][j],unit:units[topic][0],prompt,promptEN,answer:key.split('~')[0],options:key.includes('~')?key.split('~'):[],why,whyEN}))})))
+    console.log('Control',sets.length,pool.length+data.paperIds.flat().length)
   }else{
     const {units,tasks,essays,papers}=evaluate(src,"export {units,tasks,essays,papers} from './course'")
     save(dir,'练习.json',units)
@@ -69,4 +72,4 @@ function standalone(dir,sub,k){
   save(dir,'离线练习.html',html)
   bank(k,src,path.join(dir,'题库'))
 }
-subjects.forEach((sub,k)=>standalone(path.join(root,sub),sub.replace(/^(204|302)-/,''),k))
+subjects.forEach((sub,k)=>{if(!process.argv[2]||sub.startsWith(process.argv[2]))standalone(path.join(root,sub),sub.replace(/^(204|302)-/,''),k)})

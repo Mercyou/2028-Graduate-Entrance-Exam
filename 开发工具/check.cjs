@@ -20,8 +20,11 @@ assert.equal(route.length,420)
 assert.equal(new Set(route.map(q=>items[q].prompt)).size,420)
 const groups=[...read(ctrl,'练习'),...read(ctrl,'综合题')]
 assert.equal(groups.length,20)
-const controls=groups.flatMap(s=>s.rows)
-assert.equal(new Set(controls.map(q=>q.id)).size,100)
+const extra=read(ctrl,'真题与模拟')
+assert.equal(read(ctrl,'教材讲义').length,18)
+assert.deepEqual(extra.map(g=>g.rows.length),[4,3,9,3,15,15])
+const controls=[...groups,...extra].flatMap(s=>s.rows)
+assert.equal(new Set(controls.map(q=>q.id)).size,149)
 for(const q of [...controls,...Object.values(items),...Object.values(past)]){
   assert(q.prompt&&q.promptEN&&q.answer&&q.why&&q.whyEN)
   if(q.options?.length)assert(q.options.includes(q.answer))
@@ -54,4 +57,5 @@ for(const [i,u] of english.entries()){
     assert.equal(new Set(q.options).size,q.options.length,q.id)
   }
 }
-console.log('Passed: 757 Math II, 100 Control, 420 English II, 4 writing tasks and 3 offline pages')
+console.log('Passed: 757 Math II, 149 Control, 420 English II, 4 writing tasks and 3 offline pages')
+
