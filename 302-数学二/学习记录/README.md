@@ -1,8 +1,8 @@
 # Mercyou Academy · 考研数学二
 
-截至 2026-12-24，学习 4 天，完成 14 / 84 关，累计 760 XP。
+截至 2026-12-25，学习 5 天，完成 17 / 84 关，累计 910 XP。
 
-共作答 88 次，涉及 71 道题。11 道历史错题均已订正。
+共作答 110 次，涉及 86 道题。17 道历史错题均已订正。
 
 [课程目录](../README.md) · [查看逐题记录](./2026-12.md) · [进入私人学习站](https://mercyou-academy.mercyou.chatgpt.site)
 
@@ -14,14 +14,15 @@
 | 2026-12-21 | 26/34 (76.5%) | 33/42 (78.6%) | 33/34 |
 | 2026-12-22 | 10/11 (90.9%) | 10/11 (90.9%) | 10/11 |
 | 2026-12-24 | 5/5 (100.0%) | 5/5 (100.0%) | 5/5 |
-| 累计 | 60/71 (84.5%) | 76/88 (86.4%) | 71/71 |
+| 2026-12-25 | 9/15 (60.0%) | 15/22 (68.2%) | 15/15 |
+| 累计 | 69/86 (80.2%) | 91/110 (82.7%) | 86/86 |
 
 ## 周报
 
 | 周一开始 | 首答正确 | 含复习与订正 | 最新答对 / 不同题数 |
 |---|---:|---:|---:|
 | 2026-12-14 | 21/23 (91.3%) | 28/30 (93.3%) | 23/23 |
-| 2026-12-21 | 39/48 (81.3%) | 48/58 (82.8%) | 48/48 |
+| 2026-12-21 | 48/63 (76.2%) | 63/80 (78.8%) | 63/63 |
 
 ## 知识点正确率
 
@@ -41,6 +42,9 @@
 | 12 · 夹逼准则 / Squeeze theorem | 4/5 (80.0%) | 5/6 (83.3%) | 5/5 |
 | 13 · 因式分解与极限 / Factoring limits | 5/5 (100.0%) | 5/5 (100.0%) | 5/5 |
 | 14 · 根式有理化 / Rationalization | 4/5 (80.0%) | 5/6 (83.3%) | 5/5 |
+| 15 · 三角函数极限 / Trigonometric limits | 3/5 (60.0%) | 5/7 (71.4%) | 5/5 |
+| 16 · 指数型极限 / Exponential limits | 3/5 (60.0%) | 5/7 (71.4%) | 5/5 |
+| 17 · 等价无穷小 / Equivalent infinitesimals | 3/5 (60.0%) | 5/8 (62.5%) | 5/5 |
 | 20 · 导数入门 / Derivatives | 1/1 (100.0%) | 1/1 (100.0%) | 1/1 |
 
 每行只统计对应时间段或知识点内的记录。首答只取每道题第一次作答，最新答对只看最后一次。选择「不会」计为未答对。每关按不同题号的末次结果计算进度，答对满 5 题即通关，最多计 5 题。正确率计入全部真实作答。
@@ -167,5 +171,71 @@ Find the limit of [√(4 + 3x) − 2]/x as x → 0.
 - 正确答案　**3/4**
 - 有理化后为 3 / [√(4 + 3x) + 2]，极限是 3/4。
 - Multiply the numerator and denominator by the conjugate. Cancel x after rationalizing. The numerator is 3 and the denominator tends to 4. The cross terms cancel.
+
+### 15.1　三角函数极限 · 已订正
+
+x → 0 时，sin(2x) / (3x) 的极限
+
+Find the limit of sin(2x)/(3x) as x → 0.
+
+- 作答记录　不会 ✗ → 2/3 ✓
+- 正确答案　**2/3**
+- 当角度接近 0 时，sin t 和 tan t 都近似于 t。若角度为 kx，分母也要配成 kx，再把多出来的系数移到外面。把分母配成 2x，外面乘 2/3。单位圆给出 cos x≤sin x/x≤1。用角度制会多出 π/180。
+- In radians, sin(t)/t approaches 1 as t approaches 0. Match the denominator with the sine argument. The remaining factor is 2/3. The unit circle bounds the ratio between cos x and 1 near zero.
+
+### 15.10　三角函数极限 · 已订正
+
+求 x → 0 时 sin(π + 2x)/x 的极限。
+
+Find the limit of sin(π + 2x)/x at zero.
+
+- 作答记录　不会 ✗ → -2 ✓
+- 正确答案　**-2**
+- 基本极限要求正弦里的角趋于 0，这里角趋于 π。利用 sin(π + t) = −sin t，把原式写成 −2·sin(2x)/(2x)。分式趋于 1，所以答案为 −2。负号来自角度平移。
+- Use sin(π + t) = −sin t. The expression is −2 times sin(2x)/(2x), whose ratio tends to 1.
+
+### 16.10　指数型极限 · 已订正
+
+求 n → ∞ 时 ln[(1 − 2/n)ⁿ] 的极限。
+
+Find the limit of ln[(1 − 2/n)ⁿ].
+
+- 作答记录　2 ✗ → -2 ✓
+- 正确答案　**-2**
+- 当 n 足够大时底数为正，指数可移到对数前。写成 −2·[ln(1 − 2/n)/(−2/n)]。括号趋于 1，保留负号得 −2。
+- Move n outside the log. Factor out −2 and use ln(1+t)/t → 1 with t = −2/n.
+
+### 16.12　指数型极限 · 已订正
+
+求 n → ∞ 时 n ln(1 + 3/n²) 的极限。
+
+Find the limit of n ln(1 + 3/n²).
+
+- 作答记录　不会 ✗ → 0 ✓
+- 正确答案　**0**
+- 括号里的增量是 3/n²，比 1/n 小一个数量级。把式子写成 (3/n)·[ln(1+3/n²)/(3/n²)]。方括号趋于 1，前面的 3/n 趋于 0。
+- Factor out 3/n. The remaining logarithmic ratio tends to 1, so the product tends to zero.
+
+### 17.10　等价无穷小 · 已订正
+
+求 x → 0 时 (eˣ − 1 − x)/x² 的极限。
+
+Evaluate (eˣ − 1 − x)/x² at zero.
+
+- 作答记录　不会 ✗ → 不会 ✗ → 1/2 ✓
+- 正确答案　**1/2**
+- 用 x 替换 eˣ − 1 会让两项正好消掉，此时必须再多看一项。展开 eˣ = 1 + x + x²/2 + o(x²)，其中余项除以 x² 后趋于 0。减去 1 和 x，再除以 x²，剩下 1/2 和一个趋于 0 的量。
+- The linear terms cancel. Use the quadratic term in the expansion of the exponential. After division by x² the remainder vanishes, leaving 1/2.
+
+### 17.12　等价无穷小 · 已订正
+
+k > 0，若 (1 − cos kx)/x² 在 0 处的极限为 8，求 k。
+
+For k > 0, the limit of (1 − cos kx)/x² at zero is 8. Find k.
+
+- 作答记录　16 ✗ → 4 ✓
+- 正确答案　**4**
+- 把 kx 整体平方，分子与 k²x²/2 等价。约去 x² 后有 k²/2 = 8，即 k² = 16。题目要求正数，所以只取 4。
+- The limiting ratio is k²/2. Solve k² = 16 and take the positive root.
 
 仅包含网站已同步的学习记录，按作答时的本地日期归档。独立手册中的练习不计入统计。
